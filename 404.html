@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}</script>
+  <title>Page not found</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light dark;
+      &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+      &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+      --bg: light-dark(oklch(99.2% 0.003 260), oklch(16% 0.012 260));
+      --text: light-dark(oklch(22% 0.02 260), oklch(94% 0.008 260));
+      --muted: light-dark(oklch(48% 0.02 260), oklch(72% 0.015 260));
+      --accent: light-dark(oklch(50% 0.2 260), oklch(75% 0.13 255));
+    }
+    body {
+      margin: 0; min-block-size: 100dvh; display: grid; place-content: center; gap: .5rem;
+      padding: 1rem; background: var(--bg); color: var(--text); text-align: center;
+      font: 400 1rem/1.6 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    h1 { margin: 0; font-size: clamp(3rem, 2rem + 5vw, 5rem); letter-spacing: -.04em; color: var(--accent); }
+    p { margin: 0; color: var(--muted); }
+    a { color: var(--accent); font-weight: 600; text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <h1>404</h1>
+  <p>This page doesn't exist. · <span lang="es">Esta página no existe.</span></p>
+  <p><a href="/">Go home</a> · <a href="/es/" lang="es">Ir al inicio</a></p>
+</body>
+</html>

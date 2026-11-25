@@ -1,0 +1,4 @@
+# Your global gitignore ignores "Assets" (Xcode); this site needs its assets/ folder.
+!/assets/
+
+.DS_Store
