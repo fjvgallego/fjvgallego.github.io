@@ -60,6 +60,55 @@
     });
   }
 
+  // Mark the nav link of the section being read (aria-current), so the pinned
+  // menu can highlight it. Sections without a link keep the last one.
+  const navList = document.querySelector(".site-nav ul");
+  const links = new Map(
+    [...document.querySelectorAll('.site-nav a[href^="#"]')].map((a) => [a.hash.slice(1), a]),
+  );
+  const linked = [...document.querySelectorAll("main > section[id]")].filter((s) => links.has(s.id));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let currentId;
+  let ticking = false;
+
+  const updateCurrent = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.4;
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let id = null;
+    for (const section of linked) {
+      if (section.getBoundingClientRect().top <= line) id = section.id;
+    }
+    if (atBottom) id = linked.at(-1)?.id ?? id;
+    if (id === currentId) return;
+    currentId = id;
+    for (const [key, link] of links) {
+      if (key === id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    // Keep the active link visible when the row scrolls sideways.
+    const active = links.get(id);
+    if (active && navList && navList.scrollWidth > navList.clientWidth) {
+      navList.scrollTo({
+        left: active.offsetLeft - (navList.clientWidth - active.offsetWidth) / 2,
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    }
+  };
+
+  if (linked.length) {
+    const schedule = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateCurrent);
+      }
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    updateCurrent();
+  }
+
   // Footer year.
   for (const el of document.querySelectorAll("[data-year]")) {
     el.textContent = String(new Date().getFullYear());

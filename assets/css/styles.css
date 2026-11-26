@@ -1,6 +1,12 @@
 /* ==========================================================================
    Personal CV — styles
-   Baseline target: Baseline 2024 (see CLAUDE.md)
+   Design: Glass Panels Split — Glass Panels Wide with a split calling card:
+   who you are on the left, the pitch and actions on the right. Keeps
+   the full-screen aurora and the pinned glass menu (which highlights
+   the section being read), on a wider single column: every section
+   runs full width, so experience never sits beside anything.
+   Baseline target: Baseline 2024 (see CLAUDE.md). Scroll-driven reveals
+   are a progressive enhancement behind @supports.
    ========================================================================== */
 
 /* ---------- Design tokens ---------------------------------------------- */
@@ -16,32 +22,51 @@
     color-scheme: light;
   }
 
-  /* Raw palette */
-  --blue-light: oklch(50% 0.2 260);
-  --blue-dark: oklch(75% 0.13 255);
+  /* Backdrop */
+  --bg: light-dark(oklch(96% 0.016 255), oklch(14.5% 0.028 265));
+  --aurora-1: light-dark(oklch(82% 0.11 255), oklch(38% 0.16 262));
+  --aurora-2: light-dark(oklch(87% 0.08 210), oklch(34% 0.09 220));
+  --aurora-3: light-dark(oklch(82% 0.1 285), oklch(30% 0.13 285));
 
-  /* Semantic colors — every token switches with light-dark() */
-  --bg: light-dark(oklch(99.2% 0.003 260), oklch(16% 0.012 260));
-  --surface: light-dark(oklch(97.6% 0.006 260), oklch(20% 0.016 260));
-  --text: light-dark(oklch(22% 0.02 260), oklch(94% 0.008 260));
-  --text-2: light-dark(oklch(36% 0.02 260), oklch(84% 0.01 260));
-  --muted: light-dark(oklch(48% 0.02 260), oklch(72% 0.015 260));
-  --border: light-dark(oklch(91% 0.01 260), oklch(30% 0.016 260));
-  --accent: light-dark(var(--blue-light), var(--blue-dark));
-  --accent-ink: light-dark(oklch(42% 0.18 260), oklch(84% 0.09 255));
-  --accent-soft: color-mix(in oklab, var(--accent) 11%, var(--bg));
-  --on-accent: light-dark(oklch(100% 0 0), oklch(17% 0.03 260));
-  --success: light-dark(oklch(58% 0.16 150), oklch(76% 0.17 150));
+  /* Glass */
+  --glass: light-dark(oklch(100% 0 0 / 0.62), oklch(22% 0.035 262 / 0.62));
+  --glass-strong: light-dark(oklch(100% 0 0 / 0.82), oklch(26% 0.04 262 / 0.82));
+  --glass-edge: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.12));
+  --glass-shadow: light-dark(oklch(45% 0.12 262 / 0.14), oklch(5% 0.03 262 / 0.5));
+  --blur: blur(24px) saturate(1.6);
+
+  /* Semantic colors */
+  --surface: var(--glass-strong);
+  --text: light-dark(oklch(21% 0.035 264), oklch(96% 0.01 255));
+  --text-2: light-dark(oklch(33% 0.035 264), oklch(87% 0.02 255));
+  --muted: light-dark(oklch(43% 0.035 264), oklch(77% 0.03 255));
+  --border: light-dark(oklch(84% 0.035 260), oklch(40% 0.035 262));
+  --accent: light-dark(oklch(48% 0.2 264), oklch(80% 0.12 248));
+  --accent-ink: light-dark(oklch(43% 0.19 264), oklch(86% 0.08 248));
+  --accent-soft: color-mix(in oklab, var(--accent) 11%, var(--glass-strong));
+  --on-accent: light-dark(oklch(100% 0 0), oklch(17% 0.04 264));
+  --fill-1: light-dark(oklch(49% 0.21 263), oklch(47% 0.19 263));
+  --fill-2: light-dark(oklch(44% 0.2 278), oklch(40% 0.17 280));
+  --on-fill: oklch(100% 0 0);
+  --success: light-dark(oklch(52% 0.15 150), oklch(82% 0.17 150));
 
   /* Type */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout */
   --content: 46rem;
-  --header: 64rem;
-  --radius: 1rem;
+  --measure: 36rem;
+  --header: 60rem;
+  --radius: 1.25rem;
+  --panel-radius: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+  --dot-bg: light-dark(oklch(97.5% 0.01 260), oklch(24% 0.035 262));
+  --card-bg: var(--glass);
+  --card-border: var(--glass-edge);
+  --lift: -3px;
+  --lift-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 2rem 3.5rem -1.75rem var(--glass-shadow);
 
   accent-color: var(--accent);
 }
@@ -149,14 +174,79 @@ a {
   margin-inline: auto;
 }
 
+/* ---------- Theme toggle: show the action that is available ----------- */
+/* Rendered dark = (system dark AND not forced light) OR forced dark. */
+.theme-toggle .when-light {
+  display: contents;
+}
+
+.theme-toggle .when-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle {
+    & .when-light { display: none; }
+    & .when-dark { display: contents; }
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle {
+  & .when-light { display: none; }
+  & .when-dark { display: contents; }
+}
+
+.theme-toggle .icon {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ---------- Aurora backdrop -------------------------------------------- */
+/* Fixed, soft blobs of blue behind everything; panels frost over them. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40rem 32rem at 6% 4%, var(--aurora-1), transparent 70%),
+    radial-gradient(36rem 30rem at 94% 16%, var(--aurora-2), transparent 70%),
+    radial-gradient(44rem 34rem at 72% 98%, var(--aurora-3), transparent 70%),
+    radial-gradient(30rem 26rem at 8% 92%, var(--aurora-2), transparent 70%),
+    var(--bg);
+}
+
+/* ---------- Glass surface ---------------------------------------------- */
+:where(.header-inner, main > section, .card) {
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 1.5rem 3rem -1.5rem var(--glass-shadow);
+}
+
+/* Without backdrop blur, make panels nearly opaque so text stays legible. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: light-dark(oklch(100% 0 0 / 0.92), oklch(22% 0.035 262 / 0.94));
+  }
+}
+
 /* ---------- Header ----------------------------------------------------- */
 .site-header {
   container: header / inline-size;
   z-index: 10;
-  border-block-end: 1px solid var(--border);
-  background: color-mix(in oklab, var(--bg) 86%, transparent);
-  backdrop-filter: blur(12px) saturate(1.4);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  border-block-end: 1px solid var(--header-border, var(--border));
+  background: color-mix(in oklab, var(--bg) 84%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
 }
 
 .header-inner {
@@ -188,8 +278,8 @@ a {
   place-items: center;
   inline-size: 2rem;
   aspect-ratio: 1;
-  border-radius: 0.6rem;
   border: 1px solid transparent;
+  border-radius: 0.6rem;
   background: var(--accent);
   color: var(--on-accent);
   font-size: 0.8rem;
@@ -264,38 +354,15 @@ a {
   }
 }
 
-.theme-toggle .icon {
-  inline-size: 1.15rem;
-  block-size: 1.15rem;
-}
-
-/* Show the action that is available, based on the rendered scheme.
-   Rendered dark = (system dark AND not forced light) OR forced dark. */
-.theme-toggle .when-light {
-  display: contents;
-}
-
-.theme-toggle .when-dark {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle {
-    & .when-light { display: none; }
-    & .when-dark { display: contents; }
-  }
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle {
-  & .when-light { display: none; }
-  & .when-dark { display: contents; }
-}
-
 @container header (width >= 50rem) {
   .header-inner {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto 1fr;
     grid-template-areas: "brand nav actions";
     padding-block: 0.75rem;
+  }
+
+  .header-actions {
+    justify-self: end;
   }
 
   .site-nav ul {
@@ -314,77 +381,151 @@ a {
   }
 
   main section[id] {
-    scroll-margin-block-start: 5rem;
+    scroll-margin-block-start: 5.5rem;
   }
 }
 
-/* ---------- Sections --------------------------------------------------- */
+/* A floating glass bar, centered over the column. */
+.site-header {
+  position: sticky;
+  inset-block-start: 0.75rem;
+  margin-block-start: 0.75rem;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.header-inner {
+  padding: 0.5rem 0.75rem 0;
+  border-radius: 1.25rem;
+}
+
+.brand-mark {
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fill-1), var(--fill-2)) var(--fill-1);
+  color: var(--on-fill);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.site-nav a,
+.lang-switch,
+.theme-toggle {
+  border-radius: 999px;
+}
+
+.site-nav a:hover {
+  color: var(--accent-ink);
+}
+
+@container header (width >= 50rem) {
+  .header-inner {
+    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+    border-radius: 999px;
+  }
+}
+
+main section[id] {
+  scroll-margin-block-start: 6rem;
+}
+
+/* The section being read (marked by site.js) gets a glass pill. */
+.site-nav a[aria-current] {
+  background: var(--glass-strong);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+
+/* ---------- Panels ----------------------------------------------------- */
+main {
+  display: grid;
+  gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+  padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) 2rem;
+}
+
 main > section {
-  padding-block: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  min-inline-size: 0;
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem) clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  border-radius: var(--panel-radius);
+}
+
+/* Projects is a group of glass cards rather than a panel of its own. */
+main > section#projects {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .section-title {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  margin: 0 0 1.75rem;
-  color: var(--accent-ink);
-  font-size: 0.8rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
+  text-align: center;
   text-transform: uppercase;
 
   &::after {
     content: "";
-    flex: 1;
-    border-block-start: 1px solid var(--border);
+    inline-size: 1.75rem;
+    block-size: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--aurora-2), var(--fill-1)) var(--fill-1);
   }
 }
 
-.prose {
+/* This title sits straight on the aurora, so it uses the stronger ink. */
+#projects .section-title {
   color: var(--text-2);
-  font-size: 1.0625rem;
-
-  & p {
-    margin: 0 0 1rem;
-  }
-
-  & p:last-child {
-    margin-block-end: 0;
-  }
 }
 
-/* ---------- Hero ------------------------------------------------------- */
-.hero {
-  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+/* ---------- Hero: the calling card ------------------------------------- */
+main > section.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(2.5rem, 1.75rem + 4vw, 5rem);
+  background: var(--glass-strong);
+  text-align: center;
 }
 
 .hero-top {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: 1.125rem;
 }
 
 .avatar {
-  inline-size: 5.5rem;
+  inline-size: 6.5rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid var(--border);
   object-fit: cover;
+  box-shadow:
+    0 0 0 5px var(--glass-strong),
+    0 0 0 6px var(--glass-edge),
+    0 1rem 2.5rem -0.75rem var(--glass-shadow);
 }
 
 .status {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--border);
+  margin: 0;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
+  background: var(--glass);
   color: var(--text-2);
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
 
   &::before {
     content: "";
@@ -392,31 +533,30 @@ main > section {
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--success);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--success) 22%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--success) 25%, transparent);
   }
 }
 
 .hero h1 {
-  margin: 1.5rem 0 0.375rem;
-  font-size: clamp(2.25rem, 1.75rem + 2.5vw, 3.25rem);
+  margin: 1.25rem 0 0.375rem;
+  font-size: clamp(2.5rem, 1.75rem + 3.5vw, 4rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 .hero-role {
   margin: 0;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
 }
 
 .hero-location {
   display: flex;
   align-items: center;
   gap: 0.375rem;
-  margin: 0.5rem 0 0;
+  margin: 0.625rem 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
 }
@@ -425,13 +565,15 @@ main > section {
   max-inline-size: 40ch;
   margin: 1.5rem 0 0;
   color: var(--text-2);
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.625rem;
+  justify-content: center;
+  gap: 0.5rem;
   margin-block-start: 2rem;
 }
 
@@ -441,39 +583,43 @@ main > section {
   gap: 0.5rem;
   min-block-size: 2.75rem;
   padding: 0 1.125rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-edge);
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--glass);
   color: var(--text);
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
+  box-shadow: 0 0.5rem 1.25rem -0.75rem var(--glass-shadow);
 
   &:hover {
-    border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+    border-color: color-mix(in oklab, var(--accent) 40%, var(--glass-edge));
     color: var(--accent-ink);
   }
 }
 
 .btn-primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--fill-1), var(--fill-2)) var(--fill-1);
+  color: var(--on-fill);
+  box-shadow: 0 0.5rem 1.25rem -0.5rem color-mix(in oklab, var(--fill-1) 70%, transparent);
 
   &:hover {
-    border-color: var(--accent);
-    background: color-mix(in oklab, var(--accent) 88%, var(--text));
-    color: var(--on-accent);
+    border-color: transparent;
+    color: var(--on-fill);
+    filter: brightness(1.08);
   }
 }
 
-/* ---------- Entries (experience & education) -------------------------- */
+/* ---------- Experience timeline (the Minimal Blue rail) ---------------- */
 .timeline {
+  --rail-x: 1.5rem;
   display: grid;
   gap: 2.25rem;
   margin: 0;
-  padding: 0 0 0 1.5rem;
-  border-inline-start: 2px solid var(--border);
+  padding: 0;
+  padding-inline-start: var(--rail-x);
+  border-inline-start: 2px solid var(--rail, var(--border));
   list-style: none;
 }
 
@@ -482,20 +628,22 @@ main > section {
   position: relative;
 }
 
+/* A ring on the rail for every role; filled for the current one. */
 .timeline > .entry::before {
   content: "";
   position: absolute;
-  inset-inline-start: calc(-1.5rem - 7px);
+  inset-inline-start: calc(-1 * var(--rail-x) - 7px);
   inset-block-start: 0.4rem;
   inline-size: 12px;
   aspect-ratio: 1;
   border: 2px solid var(--accent);
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--dot-bg, var(--bg));
 }
 
 .timeline > .entry.is-current::before {
   background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
 }
 
 .entry-head {
@@ -522,6 +670,11 @@ main > section {
 
 .entry-dates {
   font-variant-numeric: tabular-nums;
+}
+
+.entry.is-current .entry-dates {
+  color: var(--accent-ink);
+  font-weight: 500;
 }
 
 @container entry (width >= 34rem) {
@@ -559,6 +712,20 @@ main > section {
   list-style: none;
 }
 
+/* ---------- About ------------------------------------------------------ */
+.prose {
+  color: var(--text-2);
+  font-size: 1.0625rem;
+
+  & p {
+    margin: 0 0 1rem;
+  }
+
+  & p:last-child {
+    margin-block-end: 0;
+  }
+}
+
 /* ---------- Tags ------------------------------------------------------- */
 .tags {
   display: flex;
@@ -572,8 +739,8 @@ main > section {
     padding: 0.2rem 0.625rem;
     border: 1px solid transparent; /* visible in forced-colors mode */
     border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent-ink);
+    background: var(--tag-bg, var(--accent-soft));
+    color: var(--tag-ink, var(--accent-ink));
     font-size: 0.775rem;
     font-weight: 500;
     line-height: 1.5;
@@ -592,7 +759,7 @@ main > section {
 
 @container projects (width >= 36rem) {
   .project-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -601,9 +768,9 @@ main > section {
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.25rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border, var(--border));
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--card-bg, var(--surface));
 
   & .tags {
     margin: 0;
@@ -654,6 +821,7 @@ main > section {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
+    color: var(--accent-ink);
     text-decoration: none;
 
     &:hover {
@@ -674,7 +842,7 @@ main > section {
 
 @container skills (width >= 36rem) {
   .skill-groups {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -690,10 +858,6 @@ main > section {
 }
 
 /* ---------- Contact & footer ------------------------------------------ */
-.contact {
-  text-align: start;
-}
-
 .contact-lead {
   margin: 0;
   font-size: clamp(1.5rem, 1.25rem + 1.25vw, 2.125rem);
@@ -709,8 +873,6 @@ main > section {
 }
 
 .site-footer {
-  margin-block-start: 1rem;
-  border-block-start: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.85rem;
 
@@ -731,6 +893,191 @@ main > section {
   }
 }
 
+/* ---------- Centered details ------------------------------------------- */
+.prose {
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+  line-height: 1.75;
+  text-align: center;
+}
+
+/* The timeline stays left-aligned for scanning, inside a centered measure. */
+.timeline {
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+}
+
+.entry-list {
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.entry-list .entry-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.entry-list .entry-dates {
+  order: -1;
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tags li {
+  border-color: var(--glass-edge);
+}
+
+.card {
+  align-items: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.card-head {
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-icon {
+  inline-size: 3.5rem;
+  box-shadow: 0 0.75rem 1.5rem -0.5rem var(--glass-shadow);
+}
+
+.card-desc {
+  max-inline-size: 34ch;
+}
+
+.card .tags,
+.card-links {
+  justify-content: center;
+}
+
+.skill-groups {
+  gap: 1.75rem 2rem;
+}
+
+.skill-group {
+  text-align: center;
+
+  & .tags {
+    justify-content: center;
+  }
+}
+
+.contact {
+  text-align: center;
+
+  & .actions {
+    margin-block-start: 1.75rem;
+  }
+}
+
+.contact-lead {
+  font-size: clamp(1.625rem, 1.25rem + 1.75vw, 2.5rem);
+  letter-spacing: -0.03em;
+}
+
+/* The footer sits straight on the aurora, so it uses the stronger ink. */
+.site-footer {
+  color: var(--text-2);
+}
+
+.site-footer .container {
+  display: grid;
+  justify-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding-block: 0.5rem 2.5rem;
+  text-align: center;
+}
+
+/* ---------- A wider column ---------------------------------------------- */
+/* Desktops get more room, but every section still runs full width, one
+   after another, so a long experience list never has to sit beside
+   anything. The extra width goes to the sections that benefit from it. */
+:root {
+  --content: 60rem;
+  --header: 60rem;
+  --measure: 46rem;
+}
+
+#about,
+#education {
+  container: section / inline-size;
+}
+
+#education {
+  container-name: education;
+}
+
+/* About: a wider measure, still centered */
+.prose {
+  max-inline-size: var(--measure);
+}
+
+/* Experience: full width, capped at a comfortable line length */
+.timeline {
+  max-inline-size: 52rem;
+}
+
+/* Skills: three columns when there's room */
+@container skills (width >= 48rem) {
+  .skill-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Education: entries side by side */
+@container education (width >= 40rem) {
+  .entry-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* ---------- Split calling card ------------------------------------------ */
+/* On wide screens the calling card uses the width: who you are on the
+   left half (in normal flow, so it sets the card's height), the pitch and
+   actions on the right half, meeting at the middle, with a hairline
+   between. */
+@media (width >= 56rem) {
+  main > section.hero {
+    --split-gap: clamp(2rem, 0.5rem + 3.5vw, 3.5rem);
+    position: relative;
+    padding-inline-end: calc(50% + var(--split-gap) / 2);
+    padding-block: clamp(2.5rem, 1.75rem + 3vw, 4rem);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+      inset-inline-start: 50%;
+      border-inline-start: 1px solid var(--border);
+    }
+  }
+
+  main > section.hero > :is(.hero-pitch, .actions) {
+    position: absolute;
+    inset-inline: calc(50% + var(--split-gap) / 2) var(--split-gap);
+    margin: 0;
+    text-align: start;
+  }
+
+  main > section.hero > .hero-pitch {
+    inset-block-end: calc(50% + 0.625rem);
+    max-inline-size: none;
+  }
+
+  main > section.hero > .actions {
+    inset-block-start: calc(50% + 0.875rem);
+    justify-content: flex-start;
+  }
+}
+
 /* ---------- Motion (opt-in) ------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -744,25 +1091,89 @@ main > section {
   .btn,
   .site-nav a,
   .lang-switch,
-  .theme-toggle {
+  .theme-toggle,
+  .card-links a {
     transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
 
-  .card {
-    transition: translate 0.2s ease, border-color 0.2s ease;
+  /* The current role's dot gives off a slow, quiet ping. */
+  .timeline > .entry.is-current::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--rail-x) - 7px);
+    inset-block-start: 0.4rem;
+    inline-size: 12px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
 
-    &:hover {
-      translate: 0 -2px;
-      border-color: color-mix(in oklab, var(--accent) 35%, var(--border));
+  @keyframes ping {
+    from { opacity: 0.45; scale: 1; }
+    70%, to { opacity: 0; scale: 2.6; }
+  }
+}
+
+/* Tiles float up a little under the pointer (Bento's hover). */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :is(main > section:not(#projects), .card) {
+    transition:
+      translate 0.3s cubic-bezier(0.2, 0.7, 0.3, 1),
+      box-shadow 0.3s ease,
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  :is(main > section:not(#projects), .card):hover {
+    translate: 0 var(--lift, -4px);
+    box-shadow: var(--lift-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .card {
+    --lift: -6px;
+  }
+
+  main > section:not(#projects):hover,
+  .card:hover {
+    border-color: color-mix(in oklab, var(--accent) 28%, var(--glass-edge));
+  }
+}
+
+/* Sections rise into place as they scroll into view. Decorative only:
+   browsers without scroll-driven animations simply show them. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(2.5rem) scale(0.97);
+      }
+    }
+
+    :is(main > section:not(#projects, .hero), .card) {
+      animation: rise auto cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 14rem;
     }
   }
 }
 
 /* ---------- Forced colors --------------------------------------------- */
 @media (forced-colors: active) {
+  main > section,
+  .card,
+  .header-inner {
+    border: 1px solid CanvasText;
+  }
+
   .brand-mark,
   .btn-primary,
-  .status::before {
+  .status::before,
+  .section-title::after {
     forced-color-adjust: auto;
   }
 
@@ -777,6 +1188,10 @@ main > section {
     color-scheme: light !important;
   }
 
+  body::before {
+    display: none;
+  }
+
   .site-header,
   .skip-link,
   .actions,
@@ -788,16 +1203,22 @@ main > section {
     font-size: 11pt;
   }
 
-  main > section {
-    padding-block: 1rem;
+  main {
+    display: block;
+  }
+
+  main > section,
+  main > section.hero,
+  .card {
+    padding: 0.75rem 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
   }
 
   .entry,
   .card {
     break-inside: avoid;
-  }
-
-  .card {
-    background: none;
   }
 }
