@@ -1,0 +1,247 @@
+# ============================================================================
+#  Your CV: the only file you need to edit.
+#
+#  After editing:  python3 tools/build.py      (regenerates the pages)
+#  Preview:        python3 -m http.server 8000 → http://localhost:8000
+#  Publish:        commit and push; GitHub Actions builds and deploys the site.
+#
+#  Text that is the same in both languages is a plain value:
+#      company = "Northwind Fintech"
+#  Text that differs per language uses en/es:
+#      role = { en = "iOS Engineer", es = "Ingeniero iOS" }
+#  Lists work the same way: a plain list, or { en = [...], es = [...] }.
+#
+#  TODO: replace every value below with your own.
+# ============================================================================
+
+# Where the site lives, ending with "/". Used for links, the sitemap and
+# search engines. Your GitHub Pages address, or your own domain.
+site_url = "https://your-username.github.io/"
+
+
+# ---------------------------------------------------------------------------
+#  About you
+# ---------------------------------------------------------------------------
+[person]
+name = "Alex Rivera"
+initials = "AR"                      # header badge and browser-tab icon
+email = "hello@example.com"
+github = "https://github.com/your-username"
+linkedin = "https://www.linkedin.com/in/your-username"
+
+photo = "assets/img/avatar.svg"      # square, 320×320 px or larger
+cv_pdf = "assets/cv/alex-rivera-cv.pdf"
+open_to_work = true                  # shows the "Open to new opportunities" badge
+
+role = { en = "iOS Engineer", es = "Ingeniero iOS" }
+location = { en = "Madrid, Spain · Remote-friendly", es = "Madrid, España · Abierto a remoto" }
+city = "Madrid"                      # for search engines
+country_code = "ES"                  # two letters, for search engines
+
+pitch.en = """
+I build fast, polished and accessible iPhone and iPad apps with Swift and SwiftUI, \
+with 5 years of experience shipping products used by millions."""
+pitch.es = """
+Creo apps para iPhone y iPad rápidas, cuidadas y accesibles con Swift y SwiftUI. \
+Llevo 5 años lanzando productos que usan millones de personas."""
+
+
+# ---------------------------------------------------------------------------
+#  How the site appears in Google and in link previews (LinkedIn, Slack…)
+# ---------------------------------------------------------------------------
+[seo]
+description.en = "Alex Rivera is an iOS engineer with 5 years of experience building fast, accessible apps in Swift and SwiftUI."
+description.es = "Alex Rivera es ingeniero iOS con 5 años de experiencia creando apps rápidas y accesibles con Swift y SwiftUI."
+share_description.en = "iOS engineer with 5 years of experience building apps in Swift and SwiftUI."
+share_description.es = "Ingeniero iOS con 5 años de experiencia creando apps con Swift y SwiftUI."
+known_for.en = ["iOS", "Swift", "SwiftUI", "UIKit", "Combine", "Mobile architecture"]
+known_for.es = ["iOS", "Swift", "SwiftUI", "UIKit", "Combine", "Arquitectura móvil"]
+
+
+# ---------------------------------------------------------------------------
+#  About: one string per paragraph
+# ---------------------------------------------------------------------------
+[about]
+en = [
+  """I'm an iOS engineer who cares about the details that make an app feel native: smooth \
+animations, thoughtful accessibility, and code that stays easy to change. Over the last \
+five years I've worked across fintech, health and consumer products, from early-stage \
+prototypes to apps with millions of monthly users.""",
+  """Lately I've been focused on SwiftUI architecture, modularisation with Swift Package \
+Manager, and Swift Concurrency. Outside work I build small indie apps and contribute \
+to open source.""",
+]
+es = [
+  """Soy ingeniero iOS y me importan los detalles que hacen que una app se sienta nativa: \
+animaciones fluidas, una accesibilidad bien pensada y un código fácil de cambiar. En los \
+últimos cinco años he trabajado en fintech, salud y productos de consumo, desde prototipos \
+iniciales hasta apps con millones de usuarios al mes.""",
+  """Últimamente me centro en la arquitectura con SwiftUI, la modularización con Swift Package \
+Manager y Swift Concurrency. En mi tiempo libre creo pequeñas apps propias y contribuyo \
+a proyectos open source.""",
+]
+
+
+# ---------------------------------------------------------------------------
+#  Experience: newest first. Copy a whole [[experience]] block to add a job.
+#  Dates are "YYYY-MM"; use end = "present" for your current job.
+# ---------------------------------------------------------------------------
+[[experience]]
+title = "Senior iOS Engineer"
+company = "Northwind Fintech"
+company_url = "https://example.com"  # optional; remove the line for no link
+city = "Madrid"
+start = "2023-03"
+end = "present"
+tags = ["Swift", "SwiftUI", "Swift Concurrency", "SPM", "TCA"]
+highlights.en = [
+  "Lead the iOS side of a banking app with 2M+ monthly users, in a team of 6 engineers.",
+  "Migrated the onboarding and payments flows from UIKit to SwiftUI, cutting crash rate by 40%.",
+  "Split a monolithic codebase into 20+ SPM modules, cutting incremental build times by 55%.",
+]
+highlights.es = [
+  "Lidero la parte iOS de una app bancaria con más de 2M de usuarios al mes, en un equipo de 6 ingenieros.",
+  "Migré los flujos de onboarding y pagos de UIKit a SwiftUI y reduje la tasa de crashes un 40%.",
+  "Dividí un código monolítico en más de 20 módulos SPM y reduje un 55% los tiempos de compilación incremental.",
+]
+
+[[experience]]
+title = "iOS Engineer"
+company = "Brightpath Health"
+company_url = "https://example.com"
+city = "Barcelona"
+start = "2021-06"
+end = "2023-02"
+tags = ["Swift", "UIKit", "HealthKit", "watchOS", "Combine"]
+highlights.en = [
+  "Built a HealthKit-powered activity tracker and its watchOS companion app from scratch.",
+  "Set up CI/CD with Fastlane and GitHub Actions, taking releases from monthly to weekly.",
+  "Raised unit test coverage from 15% to 70% using XCTest and snapshot testing.",
+]
+highlights.es = [
+  "Desarrollé desde cero un tracker de actividad basado en HealthKit y su app complementaria para watchOS.",
+  "Monté CI/CD con Fastlane y GitHub Actions y pasamos de publicar cada mes a cada semana.",
+  "Subí la cobertura de tests unitarios del 15% al 70% con XCTest y snapshot testing.",
+]
+
+[[experience]]
+title = "Junior iOS Developer"
+company = "Lumen Studio"
+company_url = "https://example.com"
+city = "Valencia"
+start = "2020-01"
+end = "2021-05"
+tags = ["Swift", "UIKit", "Core Data", "REST"]
+highlights.en = [
+  "Shipped 8 client apps for retail and media brands, from design hand-off to App Store release.",
+  "Built a reusable networking and design-system library adopted across all studio projects.",
+]
+highlights.es = [
+  "Publiqué 8 apps para marcas de retail y medios, desde la entrega del diseño hasta la App Store.",
+  "Creé una librería reutilizable de networking y design system que se adoptó en todos los proyectos del estudio.",
+]
+
+
+# ---------------------------------------------------------------------------
+#  Personal projects. Copy a whole [[projects]] block to add one.
+#  Icons go in assets/img/projects/ (square; they get rounded corners).
+# ---------------------------------------------------------------------------
+[[projects]]
+name = "Streaks Lite"
+icon = "assets/img/projects/habit.svg"
+platforms = "iOS · watchOS · Widgets"
+description.en = "A minimalist habit tracker with interactive widgets, Live Activities and iCloud sync."
+description.es = "Un tracker de hábitos minimalista con widgets interactivos, Live Activities y sincronización con iCloud."
+tags = ["SwiftUI", "SwiftData", "WidgetKit"]
+links = [
+  { label = "App Store", url = "https://apps.apple.com/" },
+]
+
+[[projects]]
+name = "Pocket Ledger"
+icon = "assets/img/projects/ledger.svg"
+platforms = "iOS · iPadOS"
+description.en = "A private expense tracker with Swift Charts insights, on-device categorisation and no account required."
+description.es = "Un control de gastos privado con gráficos de Swift Charts, categorización en el dispositivo y sin necesidad de cuenta."
+tags = ["SwiftUI", "Swift Charts", "Core ML"]
+links = [
+  { label = "App Store", url = "https://apps.apple.com/" },
+  { label = { en = "Source", es = "Código" }, url = "https://github.com/your-username" },
+]
+
+[[projects]]
+name = "SnapKit Previews"
+icon = "assets/img/projects/package.svg"
+platforms = "Open source · Swift Package"
+description.en = "A Swift package that turns SwiftUI previews into snapshot tests, with 400+ stars on GitHub."
+description.es = "Un paquete de Swift que convierte las previews de SwiftUI en tests de snapshot, con más de 400 estrellas en GitHub."
+tags = ["Swift", "XCTest", "SPM"]
+links = [
+  { label = "GitHub", url = "https://github.com/your-username" },
+]
+
+[[projects]]
+name = "Breeze"
+icon = "assets/img/projects/weather.svg"
+platforms = { en = "iOS · In TestFlight", es = "iOS · En TestFlight" }
+description.en = "A calm weather app built with WeatherKit, with fluid Metal-shader backgrounds and full VoiceOver support."
+description.es = "Una app del tiempo tranquila hecha con WeatherKit, con fondos fluidos en shaders de Metal y soporte completo de VoiceOver."
+tags = ["SwiftUI", "WeatherKit", "Metal"]
+links = [
+  { label = "TestFlight", url = "https://testflight.apple.com/" },
+]
+
+
+# ---------------------------------------------------------------------------
+#  Skills: one block per group
+# ---------------------------------------------------------------------------
+[[skills]]
+group = { en = "Languages", es = "Lenguajes" }
+items.en = ["Swift", "Objective-C", "Kotlin (basic)", "TypeScript"]
+items.es = ["Swift", "Objective-C", "Kotlin (básico)", "TypeScript"]
+
+[[skills]]
+group = { en = "Apple frameworks", es = "Frameworks de Apple" }
+items = ["SwiftUI", "UIKit", "Combine", "Swift Concurrency", "SwiftData", "Core Data", "WidgetKit", "HealthKit"]
+
+[[skills]]
+group = { en = "Architecture", es = "Arquitectura" }
+items.en = ["MVVM", "TCA", "Clean Architecture", "Modularisation (SPM)", "Dependency Injection"]
+items.es = ["MVVM", "TCA", "Clean Architecture", "Modularización (SPM)", "Inyección de dependencias"]
+
+[[skills]]
+group = { en = "Testing & delivery", es = "Testing y entrega" }
+items = ["XCTest", "Swift Testing", "Snapshot testing", "Fastlane", "Xcode Cloud", "GitHub Actions"]
+
+[[skills]]
+group = { en = "Tools", es = "Herramientas" }
+items.en = ["Xcode & Instruments", "Git", "Figma", "Firebase", "Sentry"]
+items.es = ["Xcode e Instruments", "Git", "Figma", "Firebase", "Sentry"]
+
+[[skills]]
+group = { en = "Languages spoken", es = "Idiomas" }
+items.en = ["Spanish (native)", "English (C1)"]
+items.es = ["Español (nativo)", "Inglés (C1)"]
+
+
+# ---------------------------------------------------------------------------
+#  Education & certifications. Years as "YYYY"; leave out `end` for a
+#  single date.
+# ---------------------------------------------------------------------------
+[[education]]
+title = { en = "BSc in Computer Science", es = "Grado en Ingeniería Informática" }
+school = "Universidad Politécnica de Madrid"
+start = "2015"
+end = "2019"
+
+[[education]]
+title = "App Development with Swift — Certified User"
+school = "Apple"
+start = "2020"
+
+
+# ---------------------------------------------------------------------------
+#  Contact section
+# ---------------------------------------------------------------------------
+[contact]
+lead = { en = "Let's build something great together.", es = "Construyamos algo genial juntos." }

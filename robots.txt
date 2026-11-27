@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# TODO: replace your-username
-Sitemap: https://your-username.github.io/sitemap.xml
