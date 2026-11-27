@@ -1,6 +1,6 @@
 # Personal CV website
 
-A minimalist, bilingual (EN/ES) CV site with responsive layout and dark mode. It is plain HTML and CSS with no build step.
+A bilingual (EN/ES) CV site with frosted glass panels over a soft blue aurora, a responsive layout and dark mode. It is plain HTML and CSS with no build step.
 
 ## Preview locally
 ```sh
@@ -20,7 +20,7 @@ Then open http://localhost:8000 (English) and http://localhost:8000/es/ (Spanish
 5. Replace `your-username.github.io` in the `<head>` of both pages, in `robots.txt` and in `sitemap.xml`.
 6. Optional: update the "AR" monogram in the header and in `favicon.svg`.
 
-Tip: the page also prints cleanly (⌘P → Save as PDF) as a one-page CV.
+Tip: the page also prints cleanly (⌘P → Save as PDF): no background, no motion, and no page breaks inside a role or project.
 
 ## Deploy to GitHub Pages
 1. Create a repository named **`<your-username>.github.io`**. That gives you a site at `https://<your-username>.github.io/`, and the 404 page works with root-relative links.
@@ -36,7 +36,9 @@ Tip: the page also prints cleanly (⌘P → Save as PDF) as a one-page CV.
 
 ## Tech notes
 - **Colors:** `oklch` tokens with `light-dark()`. Blue is the only accent color.
+- **Look:** glass panels (`backdrop-filter`) over a fixed aurora background, with a near-opaque fallback where blur isn't supported. The header is a pinned glass bar that highlights the section you're reading (`site.js`; without JS the links still work).
 - **Dark mode:** follows the system theme. The header toggle overrides it, and the choice is saved in `localStorage`. Without JS, the site still follows the system theme.
-- **Responsive layout:** container queries for the project grid, skills and timeline entries.
+- **Responsive layout:** one wide column (60rem) where every section runs full width; container queries for the project grid, skills, education and timeline entries; on desktop the calling card splits into two halves.
+- **Motion:** cards and panels lift on hover and sections rise in on scroll (scroll-driven animations behind `@supports`). All motion is opt-in via `prefers-reduced-motion`.
 - **Accessibility:** skip link, semantic landmarks, visible focus styles, reduced-motion support and forced-colors support.
 - **Design guidance:** [Chrome Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance). The Baseline target is 2024.

@@ -8,7 +8,7 @@ This project's Baseline target is Baseline 2024.
 - `index.html`: English page (default)
 - `es/index.html`: Spanish page. Uses the same markup with translated text, and references assets with `../`.
 - `assets/css/styles.css`: the only stylesheet. Design tokens sit at the top in `oklch` and use `light-dark()`.
-- `assets/js/site.js`: theme toggle, language-switch hash preservation, footer year. The site must work without it.
+- `assets/js/site.js`: theme toggle, language-switch hash preservation, current-section highlight in the pinned menu (`aria-current`), footer year. The site must work without it.
 - `404.html`: self-contained, with inline styles, because GitHub Pages serves it from any path.
 
 ## Conventions

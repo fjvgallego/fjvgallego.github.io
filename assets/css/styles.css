@@ -55,8 +55,10 @@
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* Layout */
-  --content: 46rem;
-  --measure: 36rem;
+  /* A wide single column: sections stay stacked full width, so a long
+     experience list never has to sit beside anything. */
+  --content: 60rem;
+  --measure: 46rem;
   --header: 60rem;
   --radius: 1.25rem;
   --panel-radius: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
@@ -999,12 +1001,6 @@ main > section.hero {
 /* Desktops get more room, but every section still runs full width, one
    after another, so a long experience list never has to sit beside
    anything. The extra width goes to the sections that benefit from it. */
-:root {
-  --content: 60rem;
-  --header: 60rem;
-  --measure: 46rem;
-}
-
 #about,
 #education {
   container: section / inline-size;
@@ -1188,7 +1184,23 @@ main > section.hero {
     color-scheme: light !important;
   }
 
-  body::before {
+  /* Paper: no aurora, no tinted page, no motion, no shadows. Scroll-driven
+     reveals would otherwise leave sections invisible on the page. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  body {
+    background: none;
+    font-size: 10.5pt;
+  }
+
+  body::before,
+  main > section.hero::after {
     display: none;
   }
 
@@ -1199,26 +1211,104 @@ main > section.hero {
     display: none !important;
   }
 
-  body {
-    font-size: 11pt;
-  }
-
   main {
     display: block;
+    padding: 0;
   }
 
   main > section,
   main > section.hero,
   .card {
-    padding: 0.75rem 0;
+    padding: 0.5rem 0;
     border: 0;
     background: none;
-    box-shadow: none;
     backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    translate: none;
+  }
+
+  main > section.hero {
+    padding-block-end: 1rem;
+  }
+
+  main > section.hero > .hero-pitch {
+    position: static;
+  }
+
+  .section-title {
+    margin-block-end: 1rem;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  /* A tighter rhythm and print-sized type, so the CV fits in fewer pages. */
+  main > section {
+    padding-block: 0.375rem;
+  }
+
+  .avatar {
+    inline-size: 4.5rem;
+  }
+
+  .hero h1 {
+    margin-block-start: 0.75rem;
+    font-size: 26pt;
+  }
+
+  .hero-role {
+    font-size: 13pt;
+  }
+
+  .hero-pitch {
+    margin-block-start: 0.75rem;
+    font-size: 11pt;
+  }
+
+  .prose {
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  .section-title {
+    gap: 0.375rem;
+    margin-block-end: 0.75rem;
+  }
+
+  .timeline {
+    gap: 1.25rem;
+  }
+
+  .project-grid {
+    gap: 0.75rem 1.5rem;
+  }
+
+  .card {
+    gap: 0.375rem;
+  }
+
+  .card-icon {
+    inline-size: 2.25rem;
+  }
+
+  .card-desc {
+    font-size: 10pt;
+  }
+
+  .contact-lead {
+    font-size: 16pt;
+  }
+
+  .site-footer p:last-child {
+    display: none;
+  }
+
+  .site-footer .container {
+    padding-block: 0.5rem 0;
   }
 
   .entry,
-  .card {
+  .card,
+  .skill-group {
     break-inside: avoid;
   }
 }

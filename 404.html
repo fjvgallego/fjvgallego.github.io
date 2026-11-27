@@ -7,31 +7,135 @@
   <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}</script>
   <title>Page not found</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebf3fd">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a16">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
+    /* Self-contained on purpose: GitHub Pages serves this page from any path.
+       Same tokens and look as assets/css/styles.css (aurora + glass card). */
     :root {
       color-scheme: light dark;
       &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
       &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
-      --bg: light-dark(oklch(99.2% 0.003 260), oklch(16% 0.012 260));
-      --text: light-dark(oklch(22% 0.02 260), oklch(94% 0.008 260));
-      --muted: light-dark(oklch(48% 0.02 260), oklch(72% 0.015 260));
-      --accent: light-dark(oklch(50% 0.2 260), oklch(75% 0.13 255));
+
+      --bg: light-dark(oklch(96% 0.016 255), oklch(14.5% 0.028 265));
+      --aurora-1: light-dark(oklch(82% 0.11 255), oklch(38% 0.16 262));
+      --aurora-2: light-dark(oklch(87% 0.08 210), oklch(34% 0.09 220));
+      --aurora-3: light-dark(oklch(82% 0.1 285), oklch(30% 0.13 285));
+      --glass: light-dark(oklch(100% 0 0 / 0.62), oklch(22% 0.035 262 / 0.62));
+      --glass-strong: light-dark(oklch(100% 0 0 / 0.82), oklch(26% 0.04 262 / 0.82));
+      --glass-solid: light-dark(oklch(100% 0 0 / 0.94), oklch(22% 0.035 262 / 0.95));
+      --glass-edge: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.12));
+      --glass-shadow: light-dark(oklch(45% 0.12 262 / 0.14), oklch(5% 0.03 262 / 0.5));
+      --text: light-dark(oklch(21% 0.035 264), oklch(96% 0.01 255));
+      --muted: light-dark(oklch(43% 0.035 264), oklch(77% 0.03 255));
+      --accent: light-dark(oklch(48% 0.2 264), oklch(80% 0.12 248));
+      --accent-ink: light-dark(oklch(43% 0.19 264), oklch(86% 0.08 248));
+      --fill-1: light-dark(oklch(49% 0.21 263), oklch(47% 0.19 263));
+      --fill-2: light-dark(oklch(44% 0.2 278), oklch(40% 0.17 280));
+      --on-fill: oklch(100% 0 0);
     }
+
+    * { box-sizing: border-box; }
+
     body {
-      margin: 0; min-block-size: 100dvh; display: grid; place-content: center; gap: .5rem;
-      padding: 1rem; background: var(--bg); color: var(--text); text-align: center;
-      font: 400 1rem/1.6 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      margin: 0;
+      min-block-size: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 1rem/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    h1 { margin: 0; font-size: clamp(3rem, 2rem + 5vw, 5rem); letter-spacing: -.04em; color: var(--accent); }
-    p { margin: 0; color: var(--muted); }
-    a { color: var(--accent); font-weight: 600; text-underline-offset: .2em; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(40rem 32rem at 6% 4%, var(--aurora-1), transparent 70%),
+        radial-gradient(36rem 30rem at 94% 16%, var(--aurora-2), transparent 70%),
+        radial-gradient(44rem 34rem at 72% 98%, var(--aurora-3), transparent 70%),
+        var(--bg);
+    }
+
+    main {
+      inline-size: min(100%, 30rem);
+      padding: clamp(2rem, 1.5rem + 3vw, 3rem) clamp(1.25rem, 1rem + 2vw, 2.5rem);
+      border: 1px solid var(--glass-edge);
+      border-radius: 2rem;
+      background: var(--glass-strong);
+      -webkit-backdrop-filter: blur(24px) saturate(1.6);
+      backdrop-filter: blur(24px) saturate(1.6);
+      box-shadow: inset 0 1px 0 var(--glass-edge), 0 2rem 3.5rem -1.75rem var(--glass-shadow);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--accent-ink);
+      font-size: clamp(3.5rem, 2.5rem + 5vw, 5.5rem);
+      font-weight: 750;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    p { margin: 1rem 0 0; color: var(--muted); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-block-start: 1.75rem;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding: 0 1.125rem;
+      border: 1px solid var(--glass-edge);
+      border-radius: 999px;
+      background: var(--glass);
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover { color: var(--accent-ink); }
+
+    a.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--fill-1), var(--fill-2)) var(--fill-1);
+      color: var(--on-fill);
+    }
+
+    a.primary:hover { color: var(--on-fill); filter: brightness(1.08); }
+
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      main { background: var(--glass-solid); }
+    }
+
+    @media (forced-colors: active) {
+      main, a { border-color: CanvasText; }
+      a.primary { forced-color-adjust: auto; }
+    }
   </style>
 </head>
 <body>
-  <h1>404</h1>
-  <p>This page doesn't exist. · <span lang="es">Esta página no existe.</span></p>
-  <p><a href="/">Go home</a> · <a href="/es/" lang="es">Ir al inicio</a></p>
+  <main>
+    <h1>404</h1>
+    <p>This page doesn't exist.<br><span lang="es">Esta página no existe.</span></p>
+    <div class="actions">
+      <a class="primary" href="/">Go home</a>
+      <a href="/es/" lang="es">Ir al inicio</a>
+    </div>
+  </main>
 </body>
 </html>
