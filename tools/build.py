@@ -103,6 +103,17 @@ ARROW = '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>'
 THEME_SCRIPT = ('<script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")'
                 'document.querySelector(\'meta[name="color-scheme"]\').content=s}catch(e){}</script>')
 
+# English page only: first visit picks the language from the browser. Walk the
+# reader's preferred languages and go to /es/ if Spanish comes before English;
+# anything else stays in English. Skipped once the reader has chosen a language
+# with the switch (site.js stores it) or when arriving from another page of the
+# site, so choosing English on /es/ never bounces back.
+LANG_SCRIPT = ('<script>(()=>{try{if(localStorage.getItem("lang"))return}catch(e){}'
+               'if(document.referrer.startsWith(location.origin+"/"))return;'
+               'for(const l of navigator.languages??[navigator.language]){'
+               'const p=String(l).split("-")[0].toLowerCase();if(p==="en")return;'
+               'if(p==="es"){location.replace("es/"+location.search+location.hash);return}}})()</script>')
+
 
 # ---------------------------------------------------------------------------
 #  Errors and warnings
@@ -220,6 +231,11 @@ def render_page(cv: dict, lang: str) -> str:
 
     person = need(cv, "person", "cv.toml")
     name = need(person, "name", "[person]")
+    given, family = person.get("given_name"), person.get("family_name")
+    if bool(given) != bool(family):
+        raise CVError("[person]: set both 'given_name' and 'family_name', or neither")
+    if given and f"{given} {family}" != name:
+        warn(f"[person]: given_name + family_name ('{given} {family}') differ from name ('{name}')")
     role = text(need(person, "role", "[person]"), lang, "[person] role")
     email = need(person, "email", "[person]")
     github = person.get("github")
@@ -240,6 +256,8 @@ def render_page(cv: dict, lang: str) -> str:
     add('  <meta name="viewport" content="width=device-width, initial-scale=1">')
     add('  <meta name="color-scheme" content="light dark">')
     add(f"  {THEME_SCRIPT}")
+    if lang == "en":
+        add(f"  {LANG_SCRIPT}")
     add("")
     add(f"  <title>{esc(name)} — {esc(role)}</title>")
     add(f'  <meta name="description" content="{attr(description)}">')
@@ -266,6 +284,7 @@ def render_page(cv: dict, lang: str) -> str:
         "@context": "https://schema.org",
         "@type": "Person",
         "name": name,
+        **({"givenName": given, "familyName": family} if given else {}),
         "jobTitle": role,
         "url": urls[lang],
         "email": f"mailto:{email}",
@@ -295,7 +314,11 @@ def render_page(cv: dict, lang: str) -> str:
     add('    <div class="header-inner">')
     add('      <a class="brand" href="#top">')
     add(f'        <span class="brand-mark" aria-hidden="true">{esc(person.get("initials", ""))}</span>')
-    add(f"        <span>{esc(name)}</span>")
+    if given:
+        # Each part stays on one line, so the name can only wrap between them.
+        add(f'        <span class="brand-name"><span>{esc(given)}</span> <span>{esc(family)}</span></span>')
+    else:
+        add(f'        <span class="brand-name">{esc(name)}</span>')
     add("      </a>")
     add("")
     add(f'      <nav class="site-nav" aria-label="{attr(ui["nav_label"])}">')

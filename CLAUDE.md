@@ -7,10 +7,11 @@ This project's Baseline target is Baseline 2024.
 ## Structure
 - `cv.toml`: **all content**, both languages (`{ en = …, es = … }` where they differ). The only file to edit for content changes.
 - `tools/build.py`: generates `index.html`, `es/index.html`, `sitemap.xml`, `robots.txt` and `favicon.svg` from `cv.toml` (`--site _site` also assembles the deployable folder). Page markup and site labels (`UI`: section titles, buttons, date formats) live here. Standard library only, Python 3.11+.
+- Language on first visit: the English page has an inline head script (`LANG_SCRIPT` in `tools/build.py`) that sends readers whose browser prefers Spanish over English to `es/`; everyone else stays in English. It is skipped after an explicit choice with the switch or when navigating within the site. `x-default` stays English.
 - `index.html`, `es/index.html` (and the sitemap, robots, favicon): **generated, git-ignored, never edited by hand**. The Spanish page references assets with `../`.
 - `.github/workflows/deploy.yml`: builds with `tools/build.py --site _site` and deploys to Pages (push to `main`); build-only check on pull requests.
 - `assets/css/styles.css`: the only stylesheet. Design tokens sit at the top in `oklch` and use `light-dark()`.
-- `assets/js/site.js`: theme toggle, language-switch hash preservation, current-section highlight in the pinned menu (`aria-current`), footer year. The site must work without it.
+- `assets/js/site.js`: theme toggle, language switch (keeps the hash, remembers the choice in `localStorage["lang"]`), current-section highlight in the pinned menu (`aria-current`), footer year. The site must work without it.
 - `404.html`: self-contained, with inline styles, because GitHub Pages serves it from any path.
 
 ## Conventions

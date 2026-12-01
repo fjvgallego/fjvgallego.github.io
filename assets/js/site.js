@@ -53,10 +53,17 @@
     }
   });
 
-  // Language switch keeps you on the same section (section ids match in both languages).
+  // Language switch keeps you on the same section (section ids match in both
+  // languages) and remembers the choice, so the English page stops picking the
+  // language from the browser (see LANG_SCRIPT in tools/build.py).
   for (const link of document.querySelectorAll("[data-lang-switch]")) {
     link.addEventListener("click", () => {
       if (location.hash) link.hash = location.hash;
+      try {
+        localStorage.setItem("lang", link.hreflang);
+      } catch {
+        /* Storage blocked: the same-site referrer still prevents a bounce. */
+      }
     });
   }
 
