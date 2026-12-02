@@ -83,10 +83,13 @@ miles de usuarios activos simultáneamente.""",
 # ---------------------------------------------------------------------------
 #  Experience: newest first. Copy a whole [[experience]] block to add a job.
 #  Dates are "YYYY-MM"; use end = "present" for your current job.
+#  Logos go in assets/img/companies/ (shown on a white rounded tile, so a
+#  symbol or square logo works best; wide wordmarks get very small).
 # ---------------------------------------------------------------------------
 [[experience]]
 title = "iOS Engineer"
 company = "knowmad mood"
+logo = "assets/img/companies/knowmad-mood.svg"
 company_url = "https://www.knowmadmood.com"
 city = "Madrid"
 start = "2023-04"
@@ -106,6 +109,7 @@ highlights.es = [
 [[experience]]
 title = "iOS Developer"
 company = "FDS DXC"
+logo = "assets/img/companies/fds-dxc.png"
 company_url = "https://www.dxcfds.com/"
 city = "Barcelona"
 start = "2022-08"
@@ -125,6 +129,7 @@ highlights.es = [
 [[experience]]
 title = "Junior iOS Developer"
 company = "Verial Soft S.L."
+logo = "assets/img/companies/verial.png"
 company_url = "https://www.verial.es/"
 city = "Salamanca"
 start = "2021-05"
@@ -143,6 +148,8 @@ highlights.es = [
 # ---------------------------------------------------------------------------
 #  Personal projects. Copy a whole [[projects]] block to add one.
 #  Icons go in assets/img/projects/ (square; they get rounded corners).
+#  App Store (apps.apple.com) and Google Play (play.google.com) links show
+#  the store's official badge instead of their label.
 # ---------------------------------------------------------------------------
 [[projects]]
 name = "Nextlingua"

@@ -17,12 +17,14 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import html
 import json
 import os
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 if sys.version_info < (3, 11):
     sys.exit(f"error: tools/build.py needs Python 3.11 or newer (this is {sys.version.split()[0]}). "
@@ -60,6 +62,7 @@ UI = {
                    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         "built_with": "Built with HTML & CSS",
         "back_to_top": "Back to top ↑",
+        "badges": {"app_store": "Download on the App Store", "google_play": "Get it on Google Play"},
     },
     "es": {
         "og_locale": "es_ES",
@@ -83,7 +86,20 @@ UI = {
                    "jul.", "ago.", "sept.", "oct.", "nov.", "dic."],
         "built_with": "Hecho con HTML y CSS",
         "back_to_top": "Volver arriba ↑",
+        "badges": {"app_store": "Consíguelo en el App Store", "google_play": "Disponible en Google Play"},
     },
+}
+
+# Official store badges, picked by the link's host; any other link stays a text
+# link. Files live in assets/img/badges/, one per language ({lang}). Apple has a
+# black badge (shown in light mode) and a white one (dark mode); Google only
+# publishes a black badge, whose grey border is made for dark backgrounds, so it
+# is used in both. Width × 40 is each badge's aspect ratio (CSS sets the size).
+STORE_BADGES = {
+    "apps.apple.com": {"alt": "app_store", "width": 120,
+                       "light": "app-store-black-{lang}.svg", "dark": "app-store-white-{lang}.svg"},
+    "play.google.com": {"alt": "google_play", "width": 134,
+                        "light": "google-play-{lang}.png", "dark": "google-play-{lang}.png"},
 }
 
 ICONS = """\
@@ -197,6 +213,31 @@ def local(path: str, prefix: str) -> str:
     return prefix + path
 
 
+def versioned(path: str, prefix: str) -> str:
+    """URL of a stylesheet or script with a hash of its content (?v=…), so browsers
+    fetch the new file as soon as it changes instead of pairing a fresh page with
+    a cached, older file."""
+    digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
+    return f"{prefix}{path}?v={digest}"
+
+
+def store_badge(url: str, badge: dict, lang: str, prefix: str) -> str:
+    """A store link drawn as the store's official badge, in the page's language.
+
+    When the light and dark files differ, both are rendered and CSS shows the
+    one that matches the rendered theme (.when-light / .when-dark). The hidden
+    one is lazy, so it is only downloaded if the reader switches theme."""
+    alt = attr(UI[lang]["badges"][badge["alt"]])
+    size = f'width="{badge["width"]}" height="40"'
+    light, dark = (badge[mode].format(lang=lang) for mode in ("light", "dark"))
+    if light == dark:
+        imgs = [f'<img src="{prefix}assets/img/badges/{light}" {size} alt="{alt}" loading="lazy">']
+    else:
+        imgs = [f'<img class="when-{mode}" src="{prefix}assets/img/badges/{name}" {size} alt="{alt}" loading="lazy">'
+                for mode, name in (("light", light), ("dark", dark))]
+    return f'<a class="store-badge" href="{attr(url)}">{"".join(imgs)}</a>'
+
+
 def time_tag(date: str, lang: str) -> str:
     if "-" in date:
         year, month = date.split("-")
@@ -277,8 +318,8 @@ def render_page(cv: dict, lang: str) -> str:
     add('  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebf3fd">')
     add('  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a16">')
     add(f'  <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">')
-    add(f'  <link rel="stylesheet" href="{prefix}assets/css/styles.css">')
-    add(f'  <script src="{prefix}assets/js/site.js" defer></script>')
+    add(f'  <link rel="stylesheet" href="{versioned("assets/css/styles.css", prefix)}">')
+    add(f'  <script src="{versioned("assets/js/site.js", prefix)}" defer></script>')
     add("")
     person_ld = {
         "@context": "https://schema.org",
@@ -427,6 +468,10 @@ def render_page(cv: dict, lang: str) -> str:
             meta = company_html + (f" · {esc(text(job['city'], lang, where))}" if job.get("city") else "")
             add(f'        <li class="entry{current}">')
             add('          <div class="entry-head">')
+            if job.get("logo"):
+                # Decorative: the company name is right next to it.
+                add(f'            <span class="entry-logo"><img src="{attr(local(job["logo"], prefix))}" '
+                    f'alt="" loading="lazy"></span>')
             add(f'            <h3 class="entry-title">{esc(title)}</h3>')
             add(f'            <p class="entry-meta">{meta}</p>')
             add(f'            <p class="entry-dates">{date_range(start, end, lang)}</p>')
@@ -477,8 +522,12 @@ def render_page(cv: dict, lang: str) -> str:
                 add('          <ul class="card-links">')
                 for j, link in enumerate(links, 1):
                     lwhere = f"{where} link #{j}"
-                    label = text(need(link, "label", lwhere), lang, f"{lwhere} label")
                     url = need(link, "url", lwhere)
+                    badge = STORE_BADGES.get(urlsplit(url).hostname or "")
+                    if badge:
+                        add(f'            <li>{store_badge(url, badge, lang, prefix)}</li>')
+                        continue
+                    label = text(need(link, "label", lwhere), lang, f"{lwhere} label")
                     add(f'            <li><a href="{attr(url)}">{esc(label)} {ARROW}</a></li>')
                 add("          </ul>")
             add("        </article>")
@@ -592,6 +641,7 @@ def check_files(cv: dict) -> None:
     """Warn (don't fail) about files that cv.toml points to but don't exist yet."""
     paths = [("[person] photo", cv["person"].get("photo")),
              ("[person] cv_pdf", cv["person"].get("cv_pdf"))]
+    paths += [(f"[[experience]] {j.get('company', '?')} logo", j.get("logo")) for j in cv.get("experience", [])]
     paths += [(f"[[projects]] {p.get('name', '?')} icon", p.get("icon")) for p in cv.get("projects", [])]
     for where, path in paths:
         if path and "://" not in path and not (ROOT / path).is_file():
