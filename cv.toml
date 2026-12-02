@@ -29,10 +29,10 @@ family_name = "Gallego Lahera"        # between these two parts
 initials = "FJ"                      # header badge and browser-tab icon
 email = "franciscojv.gallego@gmail.com"
 github = "https://github.com/fjvgallego"
-linkedin = "https://www.linkedin.com/in/francisco-javier-gallego-lahera-abb4bb23a"
+linkedin = "https://www.linkedin.com/in/fjvgallego"
 
 photo = "assets/img/avatar.jpeg"      # square, 320×320 px or larger
-cv_pdf = "assets/cv/cv.pdf"
+cv_pdf = { en = "assets/cv/cv_francisco_en.pdf", es = "assets/cv/cv_francisco_es.pdf" }  # one per language; no button while a file is missing
 open_to_work = false                  # shows the "Open to new opportunities" badge
 
 role = { en = "iOS Engineer", es = "Ingeniero iOS" }
@@ -41,23 +41,23 @@ city = "Salamanca"                      # for search engines
 country_code = "ES"                  # two letters, for search engines
 
 pitch.en = """
-I've been building iPhone apps with Swift and SwiftUI for 5 years, and lately \
+I've been building iPhone apps with Swift and SwiftUI for more than 5 years, and lately \
 I've been exploring how AI can help build better apps."""
 pitch.es = """
-Llevo 5 años desarrollando apps para iPhone con Swift y SwiftUI, y últimamente \
-explorando cómo la IA puede ayudar a crear mejores apps."""
+Llevo más de 5 años desarrollando apps para iPhone con Swift y SwiftUI, y últimamente \
+estoy explorando cómo la IA puede ayudar a crear mejores apps."""
 
 
 # ---------------------------------------------------------------------------
 #  How the site appears in Google and in link previews (LinkedIn, Slack…)
 # ---------------------------------------------------------------------------
 [seo]
-description.en = "Francisco Javier Gallego Lahera is an iOS engineer with 5 years of experience building and maintaining apps with Swift and SwiftUI. He keeps himself up-to-date by learning the latest language updates."
-description.es = "Francisco Javier Gallego Lahera es ingeniero iOS con 5 años de experiencia creando y manteniendo apps con Swift y SwiftUI. Se mantiene formado estudiando las novedades del lenguaje."
-share_description.en = "iOS engineer with 5 years of experience building apps in Swift and SwiftUI."
-share_description.es = "Ingeniero iOS con 5 años de experiencia creando apps con Swift y SwiftUI."
+description.en = "Francisco Javier Gallego Lahera is an iOS engineer with more than 5 years of experience building and maintaining apps with Swift and SwiftUI. He stays up to date with the latest language updates."
+description.es = "Francisco Javier Gallego Lahera es ingeniero iOS con más de 5 años de experiencia creando y manteniendo apps con Swift y SwiftUI. Se mantiene formado estudiando las novedades del lenguaje."
+share_description.en = "iOS engineer with more than 5 years of experience building apps in Swift and SwiftUI."
+share_description.es = "Ingeniero iOS con más de 5 años de experiencia creando apps con Swift y SwiftUI."
 known_for.en = ["iOS", "Swift", "SwiftUI", "UIKit", "Combine", "Mobile architecture", "AI"]
-known_for.es = ["iOS", "Swift", "SwiftUI", "UIKit", "Combine", "Arquitectura móvil", "AI"]
+known_for.es = ["iOS", "Swift", "SwiftUI", "UIKit", "Combine", "Arquitectura móvil", "IA"]
 
 
 # ---------------------------------------------------------------------------
@@ -65,17 +65,17 @@ known_for.es = ["iOS", "Swift", "SwiftUI", "UIKit", "Combine", "Arquitectura mó
 # ---------------------------------------------------------------------------
 [about]
 en = [
-  """I'm a computer engineer, specialized on iOS development with 5 years of experience. \
-Over the last three years I've worked for a well-known spanish retail company in an app \
+  """I'm a computer engineer specialized in iOS development, with more than 5 years of experience. \
+Over the last three years I've worked for Bimba y Lola, a well-known Spanish retail company, on an app \
 with thousands of simultaneously active users.""",
-  """Lately I've been focused on the integration of AI as a coding agent, architecture designing with SwiftUI and Swift Concurrency implementation. \
-Outside work I build small indie apps to learn the updates Apple provides (such as App Intents) and to experiment different ways of app development.""",
+  """Lately I've been focused on integrating AI agents into my workflow, designing architectures with SwiftUI and adopting Swift Concurrency. \
+Outside work I build small indie apps to learn the new features Apple releases (such as App Intents) and to experiment with different ways of building apps.""",
 ]
 es = [
-  """Soy ingeniero informático, especializado en desarrollo iOS con 5 años de experiencia. \
-En los últimos tres años he trabajado para una empresa de retail española en una app con \
+  """Soy ingeniero informático, especializado en desarrollo iOS, con más de 5 años de experiencia. \
+En los últimos tres años he trabajado para Bimba y Lola en una app con \
 miles de usuarios activos simultáneamente.""",
-  """Últimamente me centro en la integración de la IA como agente de código, en el diseño de arquitecturas con SwiftUI e implementación de Swift Concurrency. \ 
+  """Últimamente me centro en integrar agentes de IA en mi flujo de trabajo, en diseñar arquitecturas con SwiftUI y en adoptar Swift Concurrency. \ 
   En mi tiempo libre creo y participo en pequeñas apps propias para estudiar las novedades que trae Apple (como las App Intents) y experimentar con diferentes formas de desarrollo de apps.""",
 ]
 
@@ -91,19 +91,19 @@ title = "iOS Engineer"
 company = "knowmad mood"
 logo = "assets/img/companies/knowmad-mood.svg"
 company_url = "https://www.knowmadmood.com"
-city = "Madrid"
+city = { en = "Madrid (Remote)", es = "Madrid (Remoto)" }
 start = "2023-04"
 end = "present"
-tags = ["Swift", "UIKit", "SwiftUI", "Combine", "Swift Concurrency", "SPM", "VIPER", "MVVM"]
+tags = ["Swift", "UIKit", "SwiftUI", "Combine", "Swift Concurrency", "SPM", "VIPER", "MVVM", "CI/CD"]
 highlights.en = [
-  "Integrate AI as a coding agent, QA, and automating ticket and sprint management, version control, etc.",
-  "Migrated the whole app from UIKit to SwiftUI, reducing crash rate down to 0.4% based on Firebase Crashlytics reports.",
-  "Refactored legacy code to use VIPER in UIKit, initially reducing the crash rate up to 90%"
+  "At Bimba y Lola I drive the adoption of AI agents in the team for development and QA, and use them to automate ticket and sprint management and version control.",
+  "Increased the crash-free sessions rate from 92% to 99.6% based on Firebase Crashlytics, migrating the whole app from UIKit to SwiftUI.",
+  "Refactored legacy code to use VIPER in UIKit, initially reducing more than 90% of the crashes."
 ]
 highlights.es = [
-  "Realizo integración de IA como agente de código, QA y automatización en la gestión de tickets y sprints, control de versiones, etc.",
-  "Migré la app de UIKit a SwiftUI, reduciendo de nuevo los crashes a un 0.4% según Firebase Crashlytics.",
-  "Refactoricé el código legado para aplicar VIPER en UIKit, reduciendo los crashes más de un 90%.",
+  "En Bimba y Lola impulso la adopción de agentes de IA en el equipo para programar y hacer QA, y los uso para automatizar la gestión de tickets y sprints y el control de versiones.",
+  "Incrementé la tasa de sesiones sin crashes de un 92% a un 99.6% según Firebase Crashlytics, migrando la app de UIKit a SwiftUI.",
+  "Refactoricé el código legado para aplicar VIPER en UIKit, reduciendo más de un 90% de los crashes.",
 ]
 
 [[experience]]
@@ -111,36 +111,36 @@ title = "iOS Developer"
 company = "FDS DXC"
 logo = "assets/img/companies/fds-dxc.png"
 company_url = "https://www.dxcfds.com/"
-city = "Barcelona"
+city = { en = "Madrid (Remote)", es = "Madrid (Remoto)" }
 start = "2022-08"
 end = "2023-04"
-tags = ["Swift", "UIKit", "Combine", "MVC", "VIPER"]
+tags = ["Swift", "UIKit", "Combine", "MVC", "VIPER", "CI/CD"]
 highlights.en = [
-  "In a spanish bank with millions of active users I lead the maintenance of an iOS module related with online purchases and the creation of a new one related to contact with the bank to reduce phone-call spendings valued in hundreds of thousands of euros.",
-  "Splitted a general module into two simpler ones to ease a planned migration to React Native.",
-  "Participated in decision-taking with the client.",
+  "At CaixaBank, a Spanish bank with millions of active users, I led the maintenance of an iOS module related to online purchases and the creation of a new one related to the contact with the bank to reduce phone-call costs worth €500k+.",
+  "Split a general module into two simpler ones to ease a planned migration to React Native.",
+  "Participated in decision-making with the client.",
 ]
 highlights.es = [
-  "En un banco español con millones de usuarios activos fui responsable del mantenimiento de un módulo relacionado con compras online y la creación de un nuevo módulo relacionado contacto con el banco para reducir gastos en llamadas valorados en cientos de miles de euros.",
+  "En CaixaBank, con millones de usuarios activos, fui responsable del mantenimiento de un módulo relacionado con compras online y la creación de un nuevo módulo relacionado con el contacto con el banco para reducir gastos en llamadas valorados en +500 mil €.",
   "Dividí un módulo general en dos más simples para preparar una migración a React Native de forma más sencilla.",
   "Participé en la toma de decisiones con el cliente.",
 ]
 
 [[experience]]
-title = "Junior iOS Developer"
+title = "Junior Flutter Developer"
 company = "Verial Soft S.L."
 logo = "assets/img/companies/verial.png"
 company_url = "https://www.verial.es/"
 city = "Salamanca"
-start = "2021-05"
+start = "2021-02"
 end = "2022-08"
 tags = ["Flutter", "SQL", "Codemagic"]
 highlights.en = [
-  "Migrated and unified an app developed natively for Android and iOS to Flutter renewing the design at the same time.",
+  "Migrated to Flutter an app developed natively with Kotlin and Swift for Android and iOS, respectively, renewing the design at the same time. The development time needed to completely renew the app was reduced from 12 to 3 months.",
   "Investigated and integrated some tools such as Google Ads, Bluetooth barcode scanners, and Codemagic for continuous integration.",
 ]
 highlights.es = [
-  "Migré a Flutter una aplicación desarrollada en Android e iOS, renovando el diseño a su vez.",
+  "Migré a Flutter una aplicación desarrollada nativamente en Kotlin y Swift para Android e iOS, respectivamente, renovando el diseño a su vez. El tiempo de desarrollo para renovar por completo la app se redujo de 12 a 3 meses.",
   "Investigué e integré algunas herramientas como Google Ads, lectores de códigos de barras por bluetooth y Codemagic para integración continua.",
 ]
 
@@ -155,7 +155,7 @@ highlights.es = [
 name = "Nextlingua"
 icon = "assets/img/projects/nextlingua.webp"
 platforms = "iOS · Android"
-description.en = "A didactic app to learn languages through exercises, podcasts, games, and more."
+description.en = "An educational app to learn languages through exercises, podcasts, games, and more."
 description.es = "Una app didáctica para aprender idiomas a través de ejercicios, podcasts, juegos y más."
 tags = ["Flutter", "Google Ads", "Firebase", "SQL"]
 links = [
@@ -167,7 +167,7 @@ links = [
 name = "Dappy Dogs"
 icon = "assets/img/projects/dappy.jpeg"
 platforms = "iOS"
-description.en = "An app for dog owners so they can meet new owners and go walking together or breed their dogs."
+description.en = "An app for dog owners to meet other owners and go for walks together or breed their dogs."
 description.es = "Una app para que los dueños de perros puedan conocer a otros dueños y salir a pasear juntos o cruzarlos."
 tags = ["SwiftUI"]
 links = [
@@ -180,7 +180,7 @@ links = [
 # ---------------------------------------------------------------------------
 [[skills]]
 group = { en = "Languages", es = "Lenguajes" }
-items = ["Swift", "Flutter"]
+items = ["Swift", "Flutter / Dart"]
 
 [[skills]]
 group = { en = "Apple Frameworks", es = "Frameworks de Apple" }
@@ -188,20 +188,21 @@ items = ["SwiftUI", "UIKit", "Combine", "Swift Concurrency", "SwiftData", "Found
 
 [[skills]]
 group = { en = "Architecture", es = "Arquitectura" }
-items = ["MVVM", "Viper", "Clean Architecture", "Modularisation (SPM)"]
+items = ["MVVM", "VIPER", "Clean Architecture", "Modularization (SPM)"]
 
 [[skills]]
 group = { en = "Testing & delivery", es = "Testing y entrega" }
-items = ["XCTest", "Swift Testing", "Fastlane", "Xcode Cloud", "GitHub Actions"]
+items = ["XCTest", "Swift Testing", "GitHub Actions", "Jenkins", "Azure Pipelines"]
 
 [[skills]]
 group = { en = "Tools", es = "Herramientas" }
-items = ["Xcode & Instruments", "Git", "Figma", "Firebase", "Sentry", "Azure Pipelines"]
+items.en = ["Xcode & Instruments", "AI agents", "Git", "Jira", "Figma", "Proxyman", "Postman", "Firebase", "Sentry"]
+items.es = ["Xcode e Instruments", "Agentes de IA", "Git", "Jira", "Figma", "Proxyman", "Postman", "Firebase", "Sentry"]
 
 [[skills]]
 group = { en = "Languages spoken", es = "Idiomas" }
-items.en = ["Spanish (native)", "English (C1)", "French (C1)", "German (B1)"]
-items.es = ["Español (nativo)", "Inglés (C1)", "Francés (C1)", "Alemán (B1)"]
+items.en = ["Spanish (native)", "English (C1.1)", "French (C1)", "German (B1)"]
+items.es = ["Español (nativo)", "Inglés (C1.1)", "Francés (C1)", "Alemán (B1)"]
 
 
 # ---------------------------------------------------------------------------
@@ -209,16 +210,16 @@ items.es = ["Español (nativo)", "Inglés (C1)", "Francés (C1)", "Alemán (B1)"
 #  single date.
 # ---------------------------------------------------------------------------
 [[education]]
+title = { en = "Master in Development with AI", es = "Máster en Desarrollo con IA" }
+school = "BigSchool"
+start = "2025"
+end = "2026"
+
+[[education]]
 title = { en = "Degree in Computer Engineering", es = "Grado en Ingeniería Informática" }
 school = { en = "University of Salamanca", es = "Universidad de Salamanca" }
 start = "2018"
 end = "2022"
-
-[[education]]
-title = { en = "Master in Development with AI", es = "Máster en Desarrollo con IA" }
-school = "Big School"
-start = "2025"
-end = "2026"
 
 
 # ---------------------------------------------------------------------------

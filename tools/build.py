@@ -425,8 +425,10 @@ def render_page(cv: dict, lang: str) -> str:
         add(f'        <a class="btn" href="{attr(github)}" rel="me">GitHub</a>')
     if linkedin:
         add(f'        <a class="btn" href="{attr(linkedin)}" rel="me">LinkedIn</a>')
-    if person.get("cv_pdf"):
-        add(f'        <a class="btn" href="{attr(local(person["cv_pdf"], prefix))}" download>')
+    cv_pdf = text(person["cv_pdf"], lang, "[person] cv_pdf") if person.get("cv_pdf") else ""
+    if cv_pdf and ("://" in cv_pdf or (ROOT / cv_pdf).is_file()):  # no button for a missing PDF
+        # Saved as "CV <full name>.pdf", whatever the file is called in assets/cv/.
+        add(f'        <a class="btn" href="{attr(local(cv_pdf, prefix))}" download="{attr("CV " + person["name"] + ".pdf")}">')
         add('          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>')
         add(f"          {esc(ui['cv'])}")
         add("        </a>")
@@ -639,8 +641,10 @@ def render_robots(site: str) -> str:
 
 def check_files(cv: dict) -> None:
     """Warn (don't fail) about files that cv.toml points to but don't exist yet."""
-    paths = [("[person] photo", cv["person"].get("photo")),
-             ("[person] cv_pdf", cv["person"].get("cv_pdf"))]
+    cv_pdf = cv["person"].get("cv_pdf") or {}
+    paths = [("[person] photo", cv["person"].get("photo"))]
+    paths += [(f"[person] cv_pdf ({lang})", path) for lang, path in
+              (cv_pdf.items() if isinstance(cv_pdf, dict) else [("en, es", cv_pdf)])]
     paths += [(f"[[experience]] {j.get('company', '?')} logo", j.get("logo")) for j in cv.get("experience", [])]
     paths += [(f"[[projects]] {p.get('name', '?')} icon", p.get("icon")) for p in cv.get("projects", [])]
     for where, path in paths:
