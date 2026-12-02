@@ -302,6 +302,47 @@ body::before {
   }
 }
 
+/* The hero already shows the name in large type, so the header shows only
+   the initials until the hero's name scrolls under the bar; then the name
+   fades in. It keeps its space, so nothing shifts. Browsers without
+   scroll-driven animations always show it. */
+@supports ((animation-timeline: view()) and (animation-range: exit 0% exit 100%)) {
+  :root {
+    timeline-scope: --hero-name;
+  }
+
+  .hero h1 {
+    view-timeline: --hero-name block;
+    /* Measure from just below the floating header bar. */
+    view-timeline-inset: 4rem 0;
+  }
+
+  @keyframes brand-name-in {
+    from {
+      opacity: 0;
+      translate: var(--brand-name-shift, none);
+    }
+  }
+
+  .brand-name {
+    animation: brand-name-in linear both;
+    animation-timeline: --hero-name;
+    animation-range: exit 0% exit 100%;
+  }
+
+  /* Never hide it from someone tabbing to the link. */
+  .brand:focus-visible .brand-name {
+    animation: none;
+  }
+}
+
+/* Motion is opt-in: a short slide on top of the fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-name {
+    --brand-name-shift: 0 0.375rem;
+  }
+}
+
 /* Very narrow: let each half of the name wrap too, so the brand and the
    buttons still fit side by side. */
 @container header (width < 20rem) {
