@@ -116,6 +116,49 @@
     updateCurrent();
   }
 
+  // Sections and cards rise in the first time they scroll into view, then stay
+  // shown for good. Only those below the fold start hidden, so nothing on
+  // screen flashes (deep links included). Time-based on purpose: scroll-driven
+  // CSS animations can get stuck after switching tabs and hide content.
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          reveal.unobserve(target);
+          target.classList.replace("reveal-pending", "revealing");
+          target.addEventListener(
+            "animationend",
+            () => target.classList.remove("revealing"),
+            { once: true },
+          );
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    for (const el of document.querySelectorAll("main > section:not(#projects, .hero), .card")) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add("reveal-pending");
+        reveal.observe(el);
+      }
+    }
+  }
+
+  // The header shows only the initials while the hero's big name is on screen
+  // below the bar (4rem), and the full name once it has scrolled under it.
+  const header = document.querySelector(".site-header");
+  const heroName = document.querySelector(".hero h1");
+  if (header && heroName && "IntersectionObserver" in window) {
+    const setHeroVisible = (visible) => header.toggleAttribute("data-hero-name-visible", visible);
+    const barLine = () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 4;
+    // Set it right away so the first paint already matches.
+    const rect = heroName.getBoundingClientRect();
+    setHeroVisible(rect.bottom > barLine() && rect.top < window.innerHeight);
+    new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), {
+      rootMargin: `-${barLine()}px 0px 0px 0px`,
+    }).observe(heroName);
+  }
+
   // Footer year.
   for (const el of document.querySelectorAll("[data-year]")) {
     el.textContent = String(new Date().getFullYear());

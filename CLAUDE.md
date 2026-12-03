@@ -13,7 +13,7 @@ This project's Baseline target is Baseline 2024.
 - `assets/css/styles.css`: the only stylesheet. Design tokens sit at the top in `oklch` and use `light-dark()`.
 - `assets/img/badges/`: official App Store and Google Play badges, one per language. Project links to `apps.apple.com` / `play.google.com` render as these badges (`STORE_BADGES` in `tools/build.py`). The App Store badge is black in light mode and white in dark mode via the `.when-light` / `.when-dark` classes; Google only publishes a black badge. Use them unaltered (brand rules).
 - `assets/img/companies/`: company logos for the experience timeline (`logo` per `[[experience]]` in `cv.toml`). They sit on a white tile (`--logo-plate`) in both themes, so they need no dark variants; prefer a symbol or square logo over a wide wordmark.
-- `assets/js/site.js`: theme toggle, language switch (keeps the hash, remembers the choice in `localStorage["lang"]`), current-section highlight in the pinned menu (`aria-current`), footer year. The site must work without it.
+- `assets/js/site.js`: theme toggle, language switch (keeps the hash, remembers the choice in `localStorage["lang"]`), current-section highlight in the pinned menu (`aria-current`), one-shot reveal of sections and cards (`.reveal-pending`), header-name fade once the hero name scrolls away (`data-hero-name-visible`), footer year. Both are IntersectionObserver-based, not scroll-driven CSS animations, which can get stuck after switching tabs. The site must work without it.
 - `404.html`: self-contained, with inline styles, because GitHub Pages serves it from any path.
 
 ## Conventions
