@@ -31,7 +31,7 @@ email = "franciscojv.gallego@gmail.com"
 github = "https://github.com/fjvgallego"
 linkedin = "https://www.linkedin.com/in/fjvgallego"
 
-photo = "assets/img/avatar.jpeg"      # square, 320×320 px or larger
+photo = "assets/img/avatar.jpeg"      # square, ~320×320 px (shown at 104 px; bigger files slow the page)
 cv_pdf = { en = "assets/cv/cv_francisco_en.pdf", es = "assets/cv/cv_francisco_es.pdf" }  # one per language; no button while a file is missing
 open_to_work = false                  # shows the "Open to new opportunities" badge
 
