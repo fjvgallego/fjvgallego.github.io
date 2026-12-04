@@ -216,7 +216,7 @@ a {
   display: contents;
 }
 
-.theme-toggle .icon {
+:is(.theme-toggle, .menu-button) .icon {
   inline-size: 1.15rem;
   block-size: 1.15rem;
 }
@@ -269,21 +269,23 @@ body::before {
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
 }
 
+/* Narrow: one row with the brand and the actions, the menu button last.
+   The nav itself takes no room (its list is a popover). The bar is the
+   anchor the menu panel hangs from. */
 .header-inner {
+  anchor-name: --site-bar;
   inline-size: min(100% - 2rem, var(--header));
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "brand actions"
-    "nav   nav";
+  grid-template-areas: "brand actions";
   align-items: center;
-  column-gap: 1rem;
-  padding-block: 0.75rem 0;
+  column-gap: 0.25rem;
 }
 
 .brand {
   grid-area: brand;
+  margin-inline-end: 0.5rem;
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
@@ -320,11 +322,24 @@ body::before {
   }
 }
 
-/* Very narrow: let each half of the name wrap too, so the brand and the
-   buttons still fit side by side. */
-@container header (width < 20rem) {
+/* Narrow: let each half of the name wrap too (only if it must), so the
+   brand and the buttons still fit side by side. */
+@container header (width < 24rem) {
   .brand-name > span {
     white-space: normal;
+  }
+}
+
+/* Smallest phones: only the initials fit beside the three buttons. The name
+   stays for screen readers (visually hidden), so the link keeps its label. */
+@container header (width < 22rem) {
+  .brand-name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -332,23 +347,21 @@ body::before {
    row, so stack the brand, the buttons and the menu, centered. */
 @container header (width < 15rem) {
   .header-inner {
+    --bar-radius: 1.25rem;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "brand"
-      "actions"
-      "nav";
+      "actions";
     justify-items: center;
+    row-gap: 0.25rem;
     padding-inline: 0.5rem;
   }
 
   .brand {
     justify-self: center;
+    margin-inline-end: 0;
     flex-direction: column;
     text-align: center;
-  }
-
-  .site-nav {
-    justify-self: stretch;
   }
 }
 
@@ -371,19 +384,9 @@ body::before {
   min-inline-size: 0;
 
   & ul {
-    display: flex;
-    gap: 0.25rem;
-    margin: 0 -0.625rem;
-    padding: 0.375rem 1.5rem 0.5rem 0;
+    margin: 0;
+    padding: 0;
     list-style: none;
-    overflow-x: auto;
-    scrollbar-width: none;
-    /* Fade the trailing edge to hint that the row scrolls */
-    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
-  }
-
-  & ul::-webkit-scrollbar {
-    display: none;
   }
 
   & a {
@@ -403,6 +406,82 @@ body::before {
   }
 }
 
+/* Narrow: the links live in a native popover under the bar, opened by the
+   menu button (no JS needed; site.js only closes it after a link is
+   followed). The button shows a cross while it is open. */
+.menu-button .icon-close,
+.site-header:has(#site-menu:popover-open) .menu-button .icon-open {
+  display: none;
+}
+
+.site-header:has(#site-menu:popover-open) .menu-button .icon-close {
+  display: block;
+}
+
+@container header (width < 50rem) {
+  @supports selector(:popover-open) {
+    /* Its list floats in the top layer, so the nav takes no room in the bar. */
+    .site-nav {
+      position: absolute;
+    }
+
+    .site-nav ul {
+      position: fixed;
+      inset: auto;
+      /* Browsers without anchor positioning keep the first value. */
+      inset-block-start: 4.25rem;
+      inset-block-start: anchor(--site-bar bottom);
+      inset-inline-end: 1rem;
+      inset-inline-end: anchor(--site-bar right);
+      inline-size: min(16rem, 100dvw - 2rem);
+      max-block-size: calc(100dvh - 6rem);
+      margin: 0.5rem 0 0;
+      padding: 0.5rem;
+      overflow: auto;
+      border: 1px solid var(--glass-edge);
+      border-radius: 1.25rem;
+      background: var(--glass-strong);
+      -webkit-backdrop-filter: var(--blur);
+      backdrop-filter: var(--blur);
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        0 1.5rem 3rem -1.5rem var(--glass-shadow);
+      color: var(--text);
+
+      &:popover-open {
+        display: grid;
+        gap: 0.125rem;
+      }
+    }
+
+    .site-nav a {
+      padding: 0.625rem 1rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* No popover support: hide the button and wrap the links under the bar. */
+  @supports not selector(:popover-open) {
+    .menu-button {
+      display: none;
+    }
+
+    .header-inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "brand actions"
+        "nav   nav";
+    }
+
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+  }
+}
+
 .header-actions {
   grid-area: actions;
   display: flex;
@@ -410,6 +489,7 @@ body::before {
   gap: 0.25rem;
 }
 
+.menu-button,
 .lang-switch,
 .theme-toggle {
   display: inline-grid;
@@ -445,12 +525,22 @@ body::before {
     justify-self: end;
   }
 
+  .menu-button {
+    display: none;
+  }
+
+  /* The same list, shown inline: undo the browser's popover styles. */
   .site-nav ul {
+    position: static;
+    display: flex;
     justify-content: center;
-    margin: 0;
-    padding: 0;
+    gap: 0.25rem;
+    inline-size: auto;
+    block-size: auto;
     overflow: visible;
-    mask-image: none;
+    border: 0;
+    background: none;
+    color: inherit;
   }
 }
 
@@ -477,8 +567,8 @@ body::before {
 }
 
 .header-inner {
-  padding: 0.5rem 0.75rem 0;
-  border-radius: 1.25rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  border-radius: var(--bar-radius, 999px);
 }
 
 .brand-mark {
@@ -490,6 +580,7 @@ body::before {
 }
 
 .site-nav a,
+.menu-button,
 .lang-switch,
 .theme-toggle {
   border-radius: 999px;
@@ -497,13 +588,6 @@ body::before {
 
 .site-nav a:hover {
   color: var(--accent-ink);
-}
-
-@container header (width >= 50rem) {
-  .header-inner {
-    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
-    border-radius: 999px;
-  }
 }
 
 main section[id] {
@@ -1255,10 +1339,35 @@ main > section.hero {
 
   .btn,
   .site-nav a,
+  .menu-button,
   .lang-switch,
   .theme-toggle,
   .card-links a {
     transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  /* The menu panel fades and drops in from the bar. */
+  @container header (width < 50rem) {
+    .site-nav ul[popover] {
+      transition:
+        opacity 0.2s ease,
+        translate 0.2s ease,
+        display 0.2s,
+        overlay 0.2s;
+      transition-behavior: allow-discrete;
+
+      &:not(:popover-open) {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
+    }
+
+    @starting-style {
+      .site-nav ul[popover]:popover-open {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
+    }
   }
 
   /* The current role's dot gives off a slow, quiet ping. */
@@ -1335,7 +1444,8 @@ main > section.hero {
 @media (forced-colors: active) {
   main > section,
   .card,
-  .header-inner {
+  .header-inner,
+  .site-nav ul[popover] {
     border: 1px solid CanvasText;
   }
 

@@ -44,6 +44,7 @@ UI = {
         "og_locale": "en_US",
         "skip": "Skip to content",
         "nav_label": "Sections",
+        "menu": "Menu",
         "nav": {"about": "About", "experience": "Experience", "projects": "Projects",
                 "skills": "Skills", "contact": "Contact"},
         "titles": {"about": "About", "experience": "Experience", "projects": "Personal projects",
@@ -68,6 +69,7 @@ UI = {
         "og_locale": "es_ES",
         "skip": "Saltar al contenido",
         "nav_label": "Secciones",
+        "menu": "Menú",
         "nav": {"about": "Sobre mí", "experience": "Experiencia", "projects": "Proyectos",
                 "skills": "Habilidades", "contact": "Contacto"},
         "titles": {"about": "Sobre mí", "experience": "Experiencia",
@@ -110,6 +112,8 @@ ICONS = """\
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
   </svg>"""
 
@@ -362,8 +366,11 @@ def render_page(cv: dict, lang: str) -> str:
         add(f'        <span class="brand-name">{esc(name)}</span>')
     add("      </a>")
     add("")
+    # Narrow screens: the list is a native popover opened by the menu button
+    # at the end of the actions (works without JS; Tab from the button moves
+    # into the open list). Wide screens: CSS shows the same list inline.
     add(f'      <nav class="site-nav" aria-label="{attr(ui["nav_label"])}">')
-    add("        <ul>")
+    add('        <ul id="site-menu" popover>')
     for section, label in ui["nav"].items():
         add(f'          <li><a href="#{section}">{esc(label)}</a></li>')
     add("        </ul>")
@@ -385,6 +392,11 @@ def render_page(cv: dict, lang: str) -> str:
     add('            <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>')
     add(f'            <span class="visually-hidden">{esc(ui["to_light"])}</span>')
     add("          </span>")
+    add("        </button>")
+    add('        <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">')
+    add('          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>')
+    add('          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>')
+    add(f'          <span class="visually-hidden">{esc(ui["menu"])}</span>')
     add("        </button>")
     add("      </div>")
     add("    </div>")

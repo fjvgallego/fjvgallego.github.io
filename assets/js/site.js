@@ -67,9 +67,28 @@
     });
   }
 
+  // Narrow screens: the section links sit in a native popover. Close it once a
+  // link is followed, and when the window grows wide enough to show them inline.
+  const menu = document.querySelector(".site-nav ul[popover]");
+  const menuButton = document.querySelector(".menu-button");
+  if (menu && menuButton && "hidePopover" in menu) {
+    const close = () => {
+      if (menu.matches(":popover-open")) menu.hidePopover();
+    };
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) close();
+    });
+    window.addEventListener(
+      "resize",
+      () => {
+        if (getComputedStyle(menuButton).display === "none") close();
+      },
+      { passive: true },
+    );
+  }
+
   // Mark the nav link of the section being read (aria-current), so the pinned
   // menu can highlight it. Sections without a link keep the last one.
-  const navList = document.querySelector(".site-nav ul");
   const links = new Map(
     [...document.querySelectorAll('.site-nav a[href^="#"]')].map((a) => [a.hash.slice(1), a]),
   );
@@ -93,14 +112,6 @@
     for (const [key, link] of links) {
       if (key === id) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
-    }
-    // Keep the active link visible when the row scrolls sideways.
-    const active = links.get(id);
-    if (active && navList && navList.scrollWidth > navList.clientWidth) {
-      navList.scrollTo({
-        left: active.offsetLeft - (navList.clientWidth - active.offsetWidth) / 2,
-        behavior: reduceMotion.matches ? "auto" : "smooth",
-      });
     }
   };
 
