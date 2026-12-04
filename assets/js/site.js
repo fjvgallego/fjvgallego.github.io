@@ -157,12 +157,16 @@
 
   // The header shows only the initials while the hero's big name is on screen
   // below the bar (4rem), and the full name once it has scrolled under it.
-  const header = document.querySelector(".site-header");
+  // An inline head script already set the attribute (assuming the page opens
+  // at the top), so the name never flashes in the bar before this runs.
+  const root = document.documentElement;
+  const setHeroVisible = (visible) => root.toggleAttribute("data-hero-name-visible", visible);
   const heroName = document.querySelector(".hero h1");
-  if (header && heroName && "IntersectionObserver" in window) {
-    const setHeroVisible = (visible) => header.toggleAttribute("data-hero-name-visible", visible);
-    const barLine = () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 4;
-    // Set it right away so the first paint already matches.
+  if (!heroName || !("IntersectionObserver" in window)) {
+    setHeroVisible(false);
+  } else {
+    const barLine = () => parseFloat(getComputedStyle(root).fontSize) * 4;
+    // Correct it right away (e.g. a reload restored a scrolled position).
     const rect = heroName.getBoundingClientRect();
     setHeroVisible(rect.bottom > barLine() && rect.top < window.innerHeight);
     new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), {

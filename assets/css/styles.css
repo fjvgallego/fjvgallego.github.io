@@ -328,10 +328,12 @@ body::before {
 
 /* The hero already shows the name in large type, so the header shows only
    the initials while the hero's name is on screen (site.js sets
-   data-hero-name-visible); once it scrolls under the bar, the name fades in.
-   It keeps its space, so nothing shifts. Without JS it is always shown.
+   data-hero-name-visible on <html>; an inline head script sets it before the
+   first paint so the name doesn't flash on load); once it scrolls under the
+   bar, the name fades in. It keeps its space, so nothing shifts. Without JS
+   it is always shown.
    (Not a scroll-driven animation: those can get stuck after switching tabs.) */
-.site-header[data-hero-name-visible] .brand:not(:focus-visible) .brand-name {
+:root[data-hero-name-visible] .site-header .brand:not(:focus-visible) .brand-name {
   opacity: 0;
   translate: var(--brand-name-shift, none);
 }

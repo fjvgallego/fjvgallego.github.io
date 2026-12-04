@@ -128,6 +128,11 @@ THEME_SCRIPT = ('<script>try{var s=localStorage.getItem("color-scheme");if(s==="
 # anything else stays in English. Skipped once the reader has chosen a language
 # with the switch (site.js stores it) or when arriving from another page of the
 # site, so choosing English on /es/ never bounces back.
+# The header hides its name while the hero's big name is on screen (site.js
+# keeps data-hero-name-visible up to date). Set it before the first paint so
+# the name doesn't flash in the bar on load; without JS it is never set.
+HERO_NAME_SCRIPT = '<script>document.documentElement.setAttribute("data-hero-name-visible","")</script>'
+
 LANG_SCRIPT = ('<script>(()=>{try{if(localStorage.getItem("lang"))return}catch(e){}'
                'if(document.referrer.startsWith(location.origin+"/"))return;'
                'for(const l of navigator.languages??[navigator.language]){'
@@ -301,6 +306,7 @@ def render_page(cv: dict, lang: str) -> str:
     add('  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
     add('  <meta name="color-scheme" content="light dark">')
     add(f"  {THEME_SCRIPT}")
+    add(f"  {HERO_NAME_SCRIPT}")
     if lang == "en":
         add(f"  {LANG_SCRIPT}")
     add("")
