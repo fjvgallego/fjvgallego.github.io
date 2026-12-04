@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}</script>
   <title>Page not found</title>
@@ -43,7 +43,12 @@
       min-block-size: 100dvh;
       display: grid;
       place-items: center;
-      padding: 1rem;
+      /* Drawn edge to edge (viewport-fit=cover); keep clear of the notch. */
+      padding:
+        max(1rem, env(safe-area-inset-top, 0px))
+        max(1rem, env(safe-area-inset-right, 0px))
+        max(1rem, env(safe-area-inset-bottom, 0px))
+        max(1rem, env(safe-area-inset-left, 0px));
       background: var(--bg);
       color: var(--text);
       font: 400 1rem/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
@@ -58,8 +63,15 @@
       background:
         radial-gradient(40rem 32rem at 6% 4%, var(--aurora-1), transparent 70%),
         radial-gradient(36rem 30rem at 94% 16%, var(--aurora-2), transparent 70%),
-        radial-gradient(44rem 34rem at 72% 98%, var(--aurora-3), transparent 70%),
-        var(--bg);
+        radial-gradient(44rem 34rem at 72% 98%, var(--aurora-3), transparent 70%);
+    }
+
+    /* Touch screens: Safari on iOS paints plain --bg behind its bars, so the
+       aurora fades into it at the top and bottom edges. */
+    @media (pointer: coarse) {
+      body::before {
+        mask-image: linear-gradient(transparent, #000 6rem, #000 calc(100% - 6rem), transparent);
+      }
     }
 
     main {

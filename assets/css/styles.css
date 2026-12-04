@@ -54,6 +54,14 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
+  /* Safe areas (notch, Dynamic Island, home indicator). The page is drawn
+     edge to edge (viewport-fit=cover) so the backdrop fills the whole screen;
+     these keep the content clear of them. 0 everywhere else. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
   /* Layout */
   /* A wide single column: sections stay stacked full width, so a long
      experience list never has to sit beside anything. */
@@ -94,6 +102,7 @@ html {
 body {
   margin: 0;
   min-block-size: 100dvh;
+  padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
   background: var(--bg);
   color: var(--text);
   font: 400 1rem/1.65 var(--font-sans);
@@ -227,7 +236,11 @@ body {
 }
 
 /* ---------- Aurora backdrop -------------------------------------------- */
-/* Fixed, soft blobs of blue behind everything; panels frost over them. */
+/* Fixed, soft blobs of blue behind everything; panels frost over them.
+   No background color here on purpose: the body already paints --bg, and
+   Safari on iOS fills the areas behind its status bar and toolbar with the
+   color of a fixed layer touching the screen edge, which turned them into
+   flat stripes. */
 body::before {
   content: "";
   position: fixed;
@@ -237,8 +250,17 @@ body::before {
     radial-gradient(40rem 32rem at 6% 4%, var(--aurora-1), transparent 70%),
     radial-gradient(36rem 30rem at 94% 16%, var(--aurora-2), transparent 70%),
     radial-gradient(44rem 34rem at 72% 98%, var(--aurora-3), transparent 70%),
-    radial-gradient(30rem 26rem at 8% 92%, var(--aurora-2), transparent 70%),
-    var(--bg);
+    radial-gradient(30rem 26rem at 8% 92%, var(--aurora-2), transparent 70%);
+}
+
+/* Phones and tablets: Safari on iOS keeps fixed layers between its status
+   bar and toolbar and paints the plain page color (--bg) behind them, so
+   the aurora fades into --bg at the top and bottom edges instead of
+   stopping in a hard line. */
+@media (pointer: coarse) {
+  body::before {
+    mask-image: linear-gradient(transparent, #000 6rem, #000 calc(100% - 6rem), transparent);
+  }
 }
 
 /* ---------- Glass surface ---------------------------------------------- */
@@ -429,12 +451,12 @@ body::before {
       position: fixed;
       inset: auto;
       /* Browsers without anchor positioning keep the first value. */
-      inset-block-start: 4.25rem;
+      inset-block-start: calc(4.25rem + var(--safe-top));
       inset-block-start: anchor(--site-bar bottom);
       inset-inline-end: 1rem;
       inset-inline-end: anchor(--site-bar right);
       inline-size: min(16rem, 100dvw - 2rem);
-      max-block-size: calc(100dvh - 6rem);
+      max-block-size: calc(100dvh - 6rem - var(--safe-top) - var(--safe-bottom));
       margin: 0.5rem 0 0;
       padding: 0.5rem;
       overflow: auto;
@@ -558,8 +580,8 @@ body::before {
 /* A floating glass bar, centered over the column. */
 .site-header {
   position: sticky;
-  inset-block-start: 0.75rem;
-  margin-block-start: 0.75rem;
+  inset-block-start: calc(0.75rem + var(--safe-top));
+  margin-block-start: calc(0.75rem + var(--safe-top));
   border: 0;
   background: none;
   backdrop-filter: none;
@@ -591,7 +613,7 @@ body::before {
 }
 
 main section[id] {
-  scroll-margin-block-start: 6rem;
+  scroll-margin-block-start: calc(6rem + var(--safe-top));
 }
 
 /* The section being read (marked by site.js) gets a glass pill. */
