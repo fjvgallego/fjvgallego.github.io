@@ -16,7 +16,7 @@
 
 # Where the site lives, ending with "/". Used for links, the sitemap and
 # search engines. Your GitHub Pages address, or your own domain.
-site_url = "https://your-username.github.io/"
+site_url = "https://franciscogallego.dev/"
 
 
 # ---------------------------------------------------------------------------
