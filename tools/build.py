@@ -63,6 +63,7 @@ UI = {
                    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         "built_with": "Built with HTML & CSS",
         "back_to_top": "Back to top ↑",
+        "new_tab": "opens in a new tab",
         "badges": {"app_store": "Download on the App Store", "google_play": "Get it on Google Play"},
     },
     "es": {
@@ -88,6 +89,7 @@ UI = {
                    "jul.", "ago.", "sept.", "oct.", "nov.", "dic."],
         "built_with": "Hecho con HTML y CSS",
         "back_to_top": "Volver arriba ↑",
+        "new_tab": "se abre en una pestaña nueva",
         "badges": {"app_store": "Consíguelo en el App Store", "google_play": "Disponible en Google Play"},
     },
 }
@@ -116,6 +118,18 @@ ICONS = """\
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
   </svg>"""
+
+# A link to `url` around `inner` (already-escaped HTML); `attrs` are extra
+# attributes, each with a leading space. External links (http/https) open in a
+# new tab, with a visually hidden note saying so for screen readers; browsers
+# imply rel="noopener" for target="_blank". mailto:, in-page and local links
+# stay in the same tab.
+def anchor(url: str, inner: str, lang: str, attrs: str = "") -> str:
+    if urlsplit(url).scheme in ("http", "https"):
+        attrs += ' target="_blank"'
+        inner += f'<span class="visually-hidden"> ({esc(UI[lang]["new_tab"])})</span>'
+    return f'<a href="{attr(url)}"{attrs}>{inner}</a>'
+
 
 ARROW = '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>'
 
@@ -244,7 +258,7 @@ def store_badge(url: str, badge: dict, lang: str, prefix: str) -> str:
     else:
         imgs = [f'<img class="when-{mode}" src="{prefix}assets/img/badges/{name}" {size} alt="{alt}" loading="lazy">'
                 for mode, name in (("light", light), ("dark", dark))]
-    return f'<a class="store-badge" href="{attr(url)}">{"".join(imgs)}</a>'
+    return anchor(url, "".join(imgs), lang, ' class="store-badge"')
 
 
 def time_tag(date: str, lang: str) -> str:
@@ -440,9 +454,9 @@ def render_page(cv: dict, lang: str) -> str:
     add(f"          {esc(ui['get_in_touch'])}")
     add("        </a>")
     if github:
-        add(f'        <a class="btn" href="{attr(github)}" rel="me">GitHub</a>')
+        add("        " + anchor(github, "GitHub", lang, ' class="btn" rel="me"'))
     if linkedin:
-        add(f'        <a class="btn" href="{attr(linkedin)}" rel="me">LinkedIn</a>')
+        add("        " + anchor(linkedin, "LinkedIn", lang, ' class="btn" rel="me"'))
     cv_pdf = text(person["cv_pdf"], lang, "[person] cv_pdf") if person.get("cv_pdf") else ""
     if cv_pdf and ("://" in cv_pdf or (ROOT / cv_pdf).is_file()):  # no button for a missing PDF
         # Saved as "CV <full name>.pdf", whatever the file is called in assets/cv/.
@@ -484,7 +498,7 @@ def render_page(cv: dict, lang: str) -> str:
             current = " is-current" if end is None else ""
             company_html = esc(company)
             if job.get("company_url"):
-                company_html = f'<a href="{attr(job["company_url"])}">{company_html}</a>'
+                company_html = anchor(job["company_url"], company_html, lang)
             meta = company_html + (f" · {esc(text(job['city'], lang, where))}" if job.get("city") else "")
             add(f'        <li class="entry{current}">')
             add('          <div class="entry-head">')
@@ -548,7 +562,7 @@ def render_page(cv: dict, lang: str) -> str:
                         add(f'            <li>{store_badge(url, badge, lang, prefix)}</li>')
                         continue
                     label = text(need(link, "label", lwhere), lang, f"{lwhere} label")
-                    add(f'            <li><a href="{attr(url)}">{esc(label)} {ARROW}</a></li>')
+                    add(f'            <li>{anchor(url, f"{esc(label)} {ARROW}", lang)}</li>')
                 add("          </ul>")
             add("        </article>")
         add("      </div>")
@@ -603,9 +617,9 @@ def render_page(cv: dict, lang: str) -> str:
     if github or linkedin:
         add('      <div class="actions">')
         if github:
-            add(f'        <a class="btn" href="{attr(github)}" rel="me">GitHub</a>')
+            add("        " + anchor(github, "GitHub", lang, ' class="btn" rel="me"'))
         if linkedin:
-            add(f'        <a class="btn" href="{attr(linkedin)}" rel="me">LinkedIn</a>')
+            add("        " + anchor(linkedin, "LinkedIn", lang, ' class="btn" rel="me"'))
         add("      </div>")
     add("    </section>")
     add("  </main>")
