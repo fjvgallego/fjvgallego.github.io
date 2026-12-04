@@ -42,7 +42,7 @@ country_code = "ES"                  # two letters, for search engines
 
 pitch.en = """
 I've been building iPhone apps with Swift and SwiftUI for more than 5 years, and lately \
-I've been exploring how AI can help build better apps."""
+I've been exploring how AI can help to build better apps."""
 pitch.es = """
 Llevo más de 5 años desarrollando apps para iPhone con Swift y SwiftUI, y últimamente \
 estoy explorando cómo la IA puede ayudar a crear mejores apps."""
